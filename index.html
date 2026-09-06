@@ -1,2769 +1,378 @@
 <!DOCTYPE html>
-<html lang="ru" data-theme="dark">
+<html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Евгений Шед — AI-разработчик & IT-специалист</title>
+<title>Тургояк Lodge | Глэмпинг у озера Тургояк</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* =============================================
-   CSS VARIABLES & RESET
-   ============================================= */
-:root {
-  --accent: #6C63FF;
-  --accent-2: #FF6584;
-  --accent-3: #43D9AD;
-  --accent-glow: rgba(108, 99, 255, 0.35);
-  --radius-sm: 8px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
-  --radius-xl: 36px;
-  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-slow: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-  --font: 'Inter', sans-serif;
-  --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
-  --shadow-md: 0 8px 32px rgba(0,0,0,0.12);
-  --shadow-lg: 0 24px 64px rgba(0,0,0,0.18);
-  --shadow-accent: 0 8px 32px rgba(108,99,255,0.25);
-}
-
-[data-theme="dark"] {
-  --bg: #0A0A0F;
-  --bg-2: #111118;
-  --bg-3: #18181F;
-  --bg-4: #1E1E28;
-  --bg-card: #13131A;
-  --border: rgba(255,255,255,0.07);
-  --border-hover: rgba(108,99,255,0.4);
-  --text: #F0F0F5;
-  --text-2: #A0A0B0;
-  --text-3: #606070;
-  --glass: rgba(255,255,255,0.04);
-  --glass-hover: rgba(255,255,255,0.07);
-  --noise: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
-}
-
-[data-theme="light"] {
-  --bg: #F7F7FC;
-  --bg-2: #EDEDF5;
-  --bg-3: #E4E4EE;
-  --bg-4: #DDDDE8;
-  --bg-card: #FFFFFF;
-  --border: rgba(0,0,0,0.07);
-  --border-hover: rgba(108,99,255,0.4);
-  --text: #0A0A1A;
-  --text-2: #5A5A7A;
-  --text-3: #9090A8;
-  --glass: rgba(255,255,255,0.7);
-  --glass-hover: rgba(255,255,255,0.9);
-  --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
-  --shadow-md: 0 8px 32px rgba(0,0,0,0.09);
-  --shadow-lg: 0 24px 64px rgba(0,0,0,0.12);
-}
-
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-html { scroll-behavior: smooth; font-size: 16px; }
-
-body {
-  font-family: var(--font);
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.6;
-  overflow-x: hidden;
-  transition: background var(--transition), color var(--transition);
-}
-
-::selection { background: var(--accent); color: #fff; }
-
-/* =============================================
-   SCROLLBAR
-   ============================================= */
-::-webkit-scrollbar { width: 5px; }
-::-webkit-scrollbar-track { background: var(--bg-2); }
-::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 99px; }
-
-/* =============================================
-   CURSOR
-   ============================================= */
-.cursor {
-  width: 20px; height: 20px;
-  border: 2px solid var(--accent);
-  border-radius: 50%;
-  position: fixed;
-  pointer-events: none;
-  z-index: 9999;
-  transition: transform 0.15s ease, opacity 0.3s;
-  mix-blend-mode: exclusion;
-}
-.cursor-dot {
-  width: 6px; height: 6px;
-  background: var(--accent);
-  border-radius: 50%;
-  position: fixed;
-  pointer-events: none;
-  z-index: 9999;
-  transition: transform 0.05s ease;
-}
-.cursor.hovered { transform: scale(2.5); border-color: var(--accent-2); }
-
-/* =============================================
-   BACKGROUND CANVAS
-   ============================================= */
-#bg-canvas {
-  position: fixed;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
-  z-index: 0;
-  pointer-events: none;
-}
-
-/* =============================================
-   NAV
-   ============================================= */
-nav {
-  position: fixed;
-  top: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 1000;
-  background: var(--glass);
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 10px 24px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  box-shadow: var(--shadow-md), 0 0 0 1px var(--border);
-  transition: all var(--transition);
-  white-space: nowrap;
-}
-
-nav.scrolled {
-  background: var(--glass-hover);
-  box-shadow: var(--shadow-lg), 0 0 0 1px var(--border-hover);
-}
-
-.nav-logo {
-  font-weight: 800;
-  font-size: 15px;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  margin-right: 8px;
-  letter-spacing: -0.5px;
-}
-
-.nav-link {
-  color: var(--text-2);
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: 500;
-  padding: 6px 14px;
-  border-radius: 999px;
-  transition: all var(--transition);
-  cursor: pointer;
-}
-.nav-link:hover { color: var(--text); background: var(--glass-hover); }
-.nav-link.active { color: var(--accent); background: var(--accent-glow); }
-
-.nav-actions { display: flex; align-items: center; gap: 8px; margin-left: 8px; }
-
-.theme-btn {
-  width: 36px; height: 36px;
-  border-radius: 50%;
-  border: 1px solid var(--border);
-  background: var(--glass);
-  color: var(--text-2);
-  cursor: pointer;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 16px;
-  transition: all var(--transition);
-}
-.theme-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-glow); }
-
-.btn-contact-nav {
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  color: #fff;
-  border: none;
-  border-radius: 999px;
-  padding: 8px 18px;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all var(--transition);
-  text-decoration: none;
-}
-.btn-contact-nav:hover { transform: scale(1.04); box-shadow: var(--shadow-accent); }
-
-/* =============================================
-   SECTIONS WRAPPER
-   ============================================= */
-.section {
-  position: relative;
-  z-index: 1;
-}
-
-/* =============================================
-   HERO
-   ============================================= */
-#hero {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 120px 24px 80px;
-  text-align: center;
-  position: relative;
-}
-
-.hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: var(--glass);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 8px 18px;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--text-2);
-  margin-bottom: 32px;
-  animation: fadeInDown 0.8s ease both;
-}
-.hero-badge .dot {
-  width: 8px; height: 8px;
-  background: var(--accent-3);
-  border-radius: 50%;
-  animation: pulse 2s infinite;
-}
-@keyframes pulse {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.4); opacity: 0.7; }
-}
-
-.hero-title {
-  font-size: clamp(48px, 8vw, 96px);
-  font-weight: 900;
-  line-height: 1.05;
-  letter-spacing: -3px;
-  margin-bottom: 24px;
-  animation: fadeInUp 0.9s ease 0.1s both;
-}
-.hero-title .line { display: block; }
-.hero-title .gradient {
-  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 50%, var(--accent-3) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  background-size: 200% 200%;
-  animation: gradientShift 4s ease infinite;
-}
-@keyframes gradientShift {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-}
-
-.hero-sub {
-  font-size: clamp(16px, 2.5vw, 22px);
-  color: var(--text-2);
-  max-width: 640px;
-  margin: 0 auto 48px;
-  font-weight: 400;
-  line-height: 1.7;
-  animation: fadeInUp 0.9s ease 0.2s both;
-}
-
-.hero-ctas {
-  display: flex;
-  gap: 16px;
-  justify-content: center;
-  flex-wrap: wrap;
-  animation: fadeInUp 0.9s ease 0.3s both;
-}
-
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  color: #fff;
-  border: none;
-  border-radius: 999px;
-  padding: 16px 36px;
-  font-size: 16px;
-  font-weight: 700;
-  cursor: pointer;
-  text-decoration: none;
-  transition: all var(--transition);
-  box-shadow: 0 4px 24px rgba(108,99,255,0.35);
-  position: relative;
-  overflow: hidden;
-}
-.btn-primary::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, var(--accent-2), var(--accent));
-  opacity: 0;
-  transition: opacity var(--transition);
-}
-.btn-primary:hover::before { opacity: 1; }
-.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 40px rgba(108,99,255,0.5); }
-.btn-primary span { position: relative; z-index: 1; }
-
-.btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  background: var(--glass);
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 16px 36px;
-  font-size: 16px;
-  font-weight: 600;
-  cursor: pointer;
-  text-decoration: none;
-  transition: all var(--transition);
-  backdrop-filter: blur(12px);
-}
-.btn-secondary:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-glow); transform: translateY(-2px); }
-
-.hero-stats {
-  display: flex;
-  gap: 48px;
-  justify-content: center;
-  margin-top: 80px;
-  flex-wrap: wrap;
-  animation: fadeInUp 0.9s ease 0.4s both;
-}
-.hero-stat { text-align: center; }
-.hero-stat-num {
-  font-size: 40px;
-  font-weight: 900;
-  letter-spacing: -2px;
-  background: linear-gradient(135deg, var(--accent), var(--accent-3));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  display: block;
-}
-.hero-stat-label { font-size: 13px; color: var(--text-3); font-weight: 500; margin-top: 4px; }
-
-/* Floating cards in hero */
-.hero-floating {
-  position: absolute;
-  pointer-events: none;
-}
-.float-card {
-  position: absolute;
-  background: var(--glass);
-  backdrop-filter: blur(16px);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 12px 18px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text-2);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  box-shadow: var(--shadow-md);
-  white-space: nowrap;
-  animation: float 6s ease-in-out infinite;
-}
-.float-card:nth-child(1) { top: 20%; left: 5%; animation-delay: 0s; }
-.float-card:nth-child(2) { top: 30%; right: 5%; animation-delay: -2s; }
-.float-card:nth-child(3) { bottom: 25%; left: 8%; animation-delay: -4s; }
-.float-card:nth-child(4) { bottom: 20%; right: 7%; animation-delay: -1s; }
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-12px); }
-}
-
-/* =============================================
-   SECTION HEADERS
-   ============================================= */
-.section-header { text-align: center; margin-bottom: 72px; }
-.section-label {
-  display: inline-block;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 16px;
-  opacity: 0.9;
-}
-.section-title {
-  font-size: clamp(32px, 5vw, 56px);
-  font-weight: 800;
-  letter-spacing: -2px;
-  line-height: 1.1;
-  margin-bottom: 16px;
-}
-.section-desc {
-  font-size: 18px;
-  color: var(--text-2);
-  max-width: 560px;
-  margin: 0 auto;
-  line-height: 1.7;
-}
-
-/* =============================================
-   ABOUT / SKILLS
-   ============================================= */
-#about {
-  padding: 120px 24px;
-}
-
-.about-grid {
-  max-width: 1200px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 64px;
-  align-items: start;
-}
-
-.about-content {}
-.about-intro {
-  font-size: 20px;
-  color: var(--text-2);
-  line-height: 1.8;
-  margin-bottom: 32px;
-}
-
-.skill-bars { display: flex; flex-direction: column; gap: 20px; }
-.skill-bar-item {}
-.skill-bar-header {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 8px;
-  font-size: 14px;
-  font-weight: 600;
-}
-.skill-bar-pct { color: var(--accent); }
-.skill-bar-track {
-  height: 6px;
-  background: var(--bg-3);
-  border-radius: 99px;
-  overflow: hidden;
-}
-.skill-bar-fill {
-  height: 100%;
-  border-radius: 99px;
-  background: linear-gradient(90deg, var(--accent), var(--accent-2));
-  width: 0%;
-  transition: width 1.4s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 0 12px rgba(108,99,255,0.4);
-}
-
-/* =============================================
-   TECH STACK CARDS
-   ============================================= */
-.stack-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-  gap: 16px;
-}
-
-.stack-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 24px 16px;
-  text-align: center;
-  cursor: pointer;
-  transition: all var(--transition);
-  position: relative;
-  overflow: hidden;
-}
-.stack-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, var(--accent-glow), transparent);
-  opacity: 0;
-  transition: opacity var(--transition);
-}
-.stack-card:hover { border-color: var(--border-hover); transform: translateY(-4px); box-shadow: var(--shadow-accent); }
-.stack-card:hover::before { opacity: 1; }
-.stack-card-icon { font-size: 32px; margin-bottom: 10px; display: block; }
-.stack-card-name { font-size: 13px; font-weight: 600; color: var(--text); }
-.stack-card-type { font-size: 11px; color: var(--text-3); margin-top: 4px; }
-
-/* =============================================
-   SERVICES
-   ============================================= */
-#services {
-  padding: 120px 24px;
-  background: var(--bg-2);
-}
-
-.services-grid {
-  max-width: 1200px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-}
-
-.service-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 40px 32px;
-  cursor: pointer;
-  transition: all var(--transition);
-  position: relative;
-  overflow: hidden;
-}
-.service-card::after {
-  content: '';
-  position: absolute;
-  bottom: 0; left: 0; right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, var(--accent), var(--accent-2));
-  transform: scaleX(0);
-  transition: transform var(--transition);
-}
-.service-card:hover { border-color: var(--border-hover); transform: translateY(-6px); box-shadow: var(--shadow-lg), var(--shadow-accent); }
-.service-card:hover::after { transform: scaleX(1); }
-
-.service-icon {
-  width: 56px; height: 56px;
-  border-radius: var(--radius-sm);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 26px;
-  margin-bottom: 24px;
-  background: linear-gradient(135deg, var(--accent-glow), transparent);
-  border: 1px solid var(--border);
-}
-.service-title { font-size: 20px; font-weight: 700; margin-bottom: 12px; letter-spacing: -0.5px; }
-.service-desc { font-size: 15px; color: var(--text-2); line-height: 1.7; margin-bottom: 24px; }
-.service-features { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-.service-features li {
-  font-size: 13px;
-  color: var(--text-2);
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.service-features li::before {
-  content: '✓';
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 18px; height: 18px;
-  background: linear-gradient(135deg, var(--accent), var(--accent-3));
-  color: #fff;
-  border-radius: 50%;
-  font-size: 10px;
-  font-weight: 700;
-  flex-shrink: 0;
-}
-
-/* =============================================
-   PORTFOLIO
-   ============================================= */
-#portfolio {
-  padding: 120px 24px;
-}
-
-.portfolio-filter {
-  display: flex;
-  gap: 10px;
-  justify-content: center;
-  margin-bottom: 48px;
-  flex-wrap: wrap;
-}
-.filter-btn {
-  padding: 8px 22px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--glass);
-  color: var(--text-2);
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all var(--transition);
-}
-.filter-btn.active, .filter-btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
-
-.portfolio-grid {
-  max-width: 1200px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 28px;
-}
-
-.portfolio-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  cursor: pointer;
-  transition: all var(--transition);
-  group: true;
-  text-decoration: none;
-  display: block;
-  position: relative;
-}
-.portfolio-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg), 0 0 0 1px var(--border-hover); }
-
-.portfolio-preview {
-  height: 240px;
-  position: relative;
-  overflow: hidden;
-}
-.portfolio-preview iframe {
-  width: 200%;
-  height: 200%;
-  transform: scale(0.5);
-  transform-origin: top left;
-  pointer-events: none;
-  border: none;
-  transition: transform var(--transition-slow);
-}
-.portfolio-card:hover .portfolio-preview iframe { transform: scale(0.5) translateY(-20px); }
-
-.portfolio-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, var(--bg-card) 0%, rgba(0,0,0,0) 50%);
-}
-
-.portfolio-open-btn {
-  position: absolute;
-  top: 16px; right: 16px;
-  width: 40px; height: 40px;
-  background: var(--accent);
-  border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 18px;
-  color: #fff;
-  opacity: 0;
-  transform: scale(0.8);
-  transition: all var(--transition);
-}
-.portfolio-card:hover .portfolio-open-btn { opacity: 1; transform: scale(1); }
-
-.portfolio-info { padding: 28px 28px 24px; }
-.portfolio-tags {
-  display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;
-}
-.portfolio-tag {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  padding: 4px 10px;
-  border-radius: 99px;
-  background: var(--accent-glow);
-  color: var(--accent);
-}
-.portfolio-title { font-size: 22px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.5px; }
-.portfolio-desc { font-size: 15px; color: var(--text-2); line-height: 1.6; margin-bottom: 20px; }
-.portfolio-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--accent);
-  text-decoration: none;
-  transition: gap var(--transition);
-}
-.portfolio-card:hover .portfolio-link { gap: 12px; }
-
-/* =============================================
-   PROCESS
-   ============================================= */
-#process {
-  padding: 120px 24px;
-  background: var(--bg-2);
-}
-
-.process-timeline {
-  max-width: 800px;
-  margin: 0 auto;
-  position: relative;
-}
-.process-timeline::before {
-  content: '';
-  position: absolute;
-  left: 28px;
-  top: 0; bottom: 0;
-  width: 2px;
-  background: linear-gradient(to bottom, var(--accent), var(--accent-2), var(--accent-3));
-  opacity: 0.4;
-}
-
-.process-step {
-  display: flex;
-  gap: 32px;
-  margin-bottom: 48px;
-  position: relative;
-  opacity: 0;
-  transform: translateX(-24px);
-  transition: all 0.6s ease;
-}
-.process-step.visible { opacity: 1; transform: translateX(0); }
-
-.process-num {
-  width: 56px; height: 56px;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 20px;
-  font-weight: 900;
-  color: #fff;
-  flex-shrink: 0;
-  position: relative;
-  z-index: 1;
-  box-shadow: 0 0 0 6px var(--bg-2), 0 0 0 8px rgba(108,99,255,0.2);
-}
-.process-content { padding-top: 8px; }
-.process-title { font-size: 20px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.3px; }
-.process-desc { font-size: 15px; color: var(--text-2); line-height: 1.7; }
-
-/* =============================================
-   AI DEMO SECTION
-   ============================================= */
-#ai-demo {
-  padding: 120px 24px;
-  background: var(--bg);
-}
-
-.ai-demo-wrapper {
-  max-width: 900px;
-  margin: 0 auto;
-}
-
-.terminal {
-  background: #0D0D12;
-  border: 1px solid rgba(108,99,255,0.3);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  box-shadow: var(--shadow-lg), 0 0 80px rgba(108,99,255,0.1);
-}
-
-.terminal-header {
-  background: #111118;
-  padding: 16px 24px;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  border-bottom: 1px solid rgba(255,255,255,0.06);
-}
-.terminal-dots { display: flex; gap: 8px; }
-.terminal-dot {
-  width: 12px; height: 12px;
-  border-radius: 50%;
-}
-.terminal-dot:nth-child(1) { background: #FF5F57; }
-.terminal-dot:nth-child(2) { background: #FFBD2E; }
-.terminal-dot:nth-child(3) { background: #28CA41; }
-.terminal-title { font-size: 13px; color: rgba(255,255,255,0.4); font-weight: 500; margin: 0 auto; font-family: monospace; }
-
-.terminal-body { padding: 32px; }
-.terminal-intro { font-size: 15px; color: var(--text-2); margin-bottom: 28px; text-align: center; }
-
-.demo-prompts { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 28px; }
-.demo-prompt-btn {
-  background: rgba(108,99,255,0.12);
-  border: 1px solid rgba(108,99,255,0.25);
-  color: #A0A0FF;
-  border-radius: 999px;
-  padding: 8px 18px;
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all var(--transition);
-}
-.demo-prompt-btn:hover { background: rgba(108,99,255,0.25); color: #fff; }
-
-.demo-input-row {
-  display: flex;
-  gap: 12px;
-  margin-bottom: 24px;
-}
-.demo-input {
-  flex: 1;
-  background: rgba(255,255,255,0.05);
-  border: 1px solid rgba(255,255,255,0.1);
-  border-radius: var(--radius-sm);
-  padding: 14px 20px;
-  font-size: 15px;
-  color: #fff;
-  font-family: var(--font);
-  outline: none;
-  transition: border-color var(--transition);
-}
-.demo-input:focus { border-color: var(--accent); }
-.demo-input::placeholder { color: rgba(255,255,255,0.3); }
-
-.demo-run-btn {
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  border: none;
-  border-radius: var(--radius-sm);
-  padding: 14px 28px;
-  font-size: 15px;
-  font-weight: 700;
-  color: #fff;
-  cursor: pointer;
-  transition: all var(--transition);
-  white-space: nowrap;
-}
-.demo-run-btn:hover { transform: scale(1.04); box-shadow: var(--shadow-accent); }
-.demo-run-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-
-.demo-output {
-  background: rgba(0,0,0,0.4);
-  border: 1px solid rgba(255,255,255,0.06);
-  border-radius: var(--radius-sm);
-  padding: 24px;
-  min-height: 120px;
-  font-family: 'Courier New', monospace;
-  font-size: 14px;
-  color: #A0FFA0;
-  line-height: 1.8;
-  position: relative;
-}
-.demo-output::before {
-  content: '$ output';
-  position: absolute;
-  top: -1px; left: 16px;
-  transform: translateY(-50%);
-  background: #0D0D12;
-  padding: 0 8px;
-  font-size: 11px;
-  color: rgba(255,255,255,0.3);
-  letter-spacing: 1px;
-}
-.typing-cursor {
-  display: inline-block;
-  width: 2px; height: 16px;
-  background: #A0FFA0;
-  animation: blink 1s step-end infinite;
-  vertical-align: middle;
-  margin-left: 2px;
-}
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
-}
-
-/* =============================================
-   COUNTERS
-   ============================================= */
-#counters {
-  padding: 100px 24px;
-  background: var(--bg-2);
-  overflow: hidden;
-}
-
-.counters-grid {
-  max-width: 1200px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 32px;
-}
-
-.counter-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 40px 24px;
-  text-align: center;
-  transition: all var(--transition);
-  position: relative;
-  overflow: hidden;
-}
-.counter-card::before {
-  content: '';
-  position: absolute;
-  top: -50%; left: -50%;
-  width: 200%; height: 200%;
-  background: radial-gradient(circle, var(--accent-glow) 0%, transparent 60%);
-  opacity: 0;
-  transition: opacity var(--transition);
-}
-.counter-card:hover { transform: translateY(-4px); border-color: var(--border-hover); }
-.counter-card:hover::before { opacity: 1; }
-
-.counter-icon { font-size: 36px; margin-bottom: 16px; display: block; }
-.counter-num {
-  font-size: 52px;
-  font-weight: 900;
-  letter-spacing: -3px;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  line-height: 1;
-  margin-bottom: 8px;
-}
-.counter-label { font-size: 15px; color: var(--text-2); font-weight: 500; }
-
-/* =============================================
-   TESTIMONIALS
-   ============================================= */
-#testimonials {
-  padding: 120px 24px;
-}
-
-.testimonials-track {
-  max-width: 1200px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-}
-
-.testimonial-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 36px 32px;
-  transition: all var(--transition);
-  position: relative;
-}
-.testimonial-card:hover { transform: translateY(-4px); border-color: var(--border-hover); box-shadow: var(--shadow-md); }
-.testimonial-quote {
-  font-size: 48px;
-  line-height: 0.6;
-  color: var(--accent);
-  margin-bottom: 16px;
-  display: block;
-  opacity: 0.6;
-}
-.testimonial-text { font-size: 16px; color: var(--text-2); line-height: 1.8; margin-bottom: 28px; }
-.testimonial-author { display: flex; align-items: center; gap: 16px; }
-.testimonial-avatar {
-  width: 48px; height: 48px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  display: flex; align-items: center; justify-content: center;
-  font-size: 20px;
-  font-weight: 700;
-  color: #fff;
-  flex-shrink: 0;
-}
-.testimonial-name { font-size: 15px; font-weight: 700; }
-.testimonial-role { font-size: 13px; color: var(--text-3); }
-.testimonial-stars { color: #FFD700; font-size: 14px; margin-bottom: 4px; }
-
-/* =============================================
-   CTA
-   ============================================= */
-#cta {
-  padding: 120px 24px;
-  background: var(--bg-2);
-}
-
-.cta-box {
-  max-width: 900px;
-  margin: 0 auto;
-  background: linear-gradient(135deg, var(--bg-card), var(--bg-3));
-  border: 1px solid var(--border);
-  border-radius: var(--radius-xl);
-  padding: 80px 64px;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-}
-.cta-box::before {
-  content: '';
-  position: absolute;
-  top: -100px; left: -100px;
-  width: 400px; height: 400px;
-  background: radial-gradient(circle, rgba(108,99,255,0.15) 0%, transparent 70%);
-  pointer-events: none;
-}
-.cta-box::after {
-  content: '';
-  position: absolute;
-  bottom: -100px; right: -100px;
-  width: 400px; height: 400px;
-  background: radial-gradient(circle, rgba(255,101,132,0.12) 0%, transparent 70%);
-  pointer-events: none;
-}
-
-.cta-title {
-  font-size: clamp(32px, 5vw, 56px);
-  font-weight: 900;
-  letter-spacing: -2px;
-  margin-bottom: 20px;
-  line-height: 1.1;
-}
-.cta-desc { font-size: 18px; color: var(--text-2); margin-bottom: 48px; max-width: 520px; margin-left: auto; margin-right: auto; }
-.cta-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; position: relative; z-index: 1; }
-
-.btn-tg {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  background: #2AABEE;
-  color: #fff;
-  border: none;
-  border-radius: 999px;
-  padding: 18px 40px;
-  font-size: 17px;
-  font-weight: 700;
-  cursor: pointer;
-  text-decoration: none;
-  transition: all var(--transition);
-  box-shadow: 0 4px 24px rgba(42,171,238,0.4);
-}
-.btn-tg:hover { transform: translateY(-2px); box-shadow: 0 8px 40px rgba(42,171,238,0.6); background: #1A9EDF; }
-
-/* =============================================
-   FOOTER
-   ============================================= */
-footer {
-  background: var(--bg);
-  border-top: 1px solid var(--border);
-  padding: 64px 24px 40px;
-  position: relative;
-  z-index: 1;
-}
-.footer-inner {
-  max-width: 1200px;
-  margin: 0 auto;
-}
-.footer-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 48px;
-  flex-wrap: wrap;
-  gap: 32px;
-}
-.footer-brand .nav-logo { font-size: 22px; display: block; margin-bottom: 12px; }
-.footer-brand p { font-size: 14px; color: var(--text-3); max-width: 300px; line-height: 1.7; }
-.footer-links h4 { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--text-3); margin-bottom: 16px; }
-.footer-links ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-.footer-links a { color: var(--text-2); text-decoration: none; font-size: 14px; transition: color var(--transition); }
-.footer-links a:hover { color: var(--accent); }
-.footer-social { display: flex; gap: 12px; }
-.social-btn {
-  width: 44px; height: 44px;
-  border-radius: 50%;
-  border: 1px solid var(--border);
-  background: var(--glass);
-  color: var(--text-2);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 20px;
-  cursor: pointer;
-  text-decoration: none;
-  transition: all var(--transition);
-}
-.social-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-glow); transform: translateY(-3px); }
-.footer-bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-top: 1px solid var(--border);
-  padding-top: 32px;
-  flex-wrap: wrap;
-  gap: 16px;
-}
-.footer-copy { font-size: 13px; color: var(--text-3); }
-.footer-heart { color: var(--accent-2); }
-
-/* =============================================
-   MODAL
-   ============================================= */
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.7);
-  backdrop-filter: blur(8px);
-  z-index: 2000;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-}
-.modal-overlay.active { display: flex; }
-.modal {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-xl);
-  width: 100%;
-  max-width: 680px;
-  padding: 48px;
-  position: relative;
-  animation: modalIn 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-}
-@keyframes modalIn {
-  from { opacity: 0; transform: scale(0.92) translateY(16px); }
-  to { opacity: 1; transform: scale(1) translateY(0); }
-}
-.modal-close {
-  position: absolute;
-  top: 20px; right: 20px;
-  width: 36px; height: 36px;
-  border-radius: 50%;
-  border: 1px solid var(--border);
-  background: var(--glass);
-  color: var(--text-2);
-  font-size: 20px;
-  cursor: pointer;
-  display: flex; align-items: center; justify-content: center;
-  transition: all var(--transition);
-}
-.modal-close:hover { border-color: var(--accent-2); color: var(--accent-2); }
-.modal-title { font-size: 28px; font-weight: 800; letter-spacing: -1px; margin-bottom: 8px; }
-.modal-sub { font-size: 15px; color: var(--text-2); margin-bottom: 32px; }
-
-.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.form-group { display: flex; flex-direction: column; gap: 8px; }
-.form-group.full { grid-column: 1 / -1; }
-.form-label { font-size: 13px; font-weight: 600; color: var(--text-2); }
-.form-input, .form-textarea {
-  background: var(--bg-3);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 14px 18px;
-  font-size: 15px;
-  color: var(--text);
-  font-family: var(--font);
-  outline: none;
-  transition: border-color var(--transition);
-  resize: none;
-}
-.form-input:focus, .form-textarea:focus { border-color: var(--accent); }
-.form-textarea { min-height: 120px; }
-.form-submit {
-  width: 100%;
-  margin-top: 24px;
-  padding: 16px;
-  font-size: 16px;
-  font-weight: 700;
-}
-.form-success {
-  display: none;
-  text-align: center;
-  padding: 32px;
-}
-.form-success-icon { font-size: 64px; margin-bottom: 16px; }
-.form-success h3 { font-size: 24px; font-weight: 700; margin-bottom: 8px; }
-.form-success p { font-size: 16px; color: var(--text-2); }
-
-/* =============================================
-   TOAST
-   ============================================= */
-.toast-container {
-  position: fixed;
-  bottom: 32px; right: 32px;
-  z-index: 3000;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.toast {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 16px 24px;
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--text);
-  box-shadow: var(--shadow-lg);
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  animation: toastIn 0.4s ease;
-  min-width: 280px;
-}
-.toast.success { border-color: var(--accent-3); }
-.toast.error { border-color: var(--accent-2); }
-@keyframes toastIn {
-  from { opacity: 0; transform: translateX(24px); }
-  to { opacity: 1; transform: translateX(0); }
-}
-
-/* =============================================
-   SCROLL TO TOP
-   ============================================= */
-.scroll-top {
-  position: fixed;
-  bottom: 32px; left: 32px;
-  width: 48px; height: 48px;
-  background: var(--accent);
-  border-radius: 50%;
-  border: none;
-  color: #fff;
-  font-size: 22px;
-  cursor: pointer;
-  display: flex; align-items: center; justify-content: center;
-  opacity: 0;
-  transform: translateY(16px);
-  transition: all var(--transition);
-  z-index: 500;
-  box-shadow: var(--shadow-accent);
-}
-.scroll-top.visible { opacity: 1; transform: translateY(0); }
-.scroll-top:hover { transform: translateY(-4px); }
-
-/* =============================================
-   REVEAL ANIMATIONS
-   ============================================= */
-.reveal {
-  opacity: 0;
-  transform: translateY(32px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
-}
-.reveal.visible { opacity: 1; transform: translateY(0); }
-.reveal-delay-1 { transition-delay: 0.1s; }
-.reveal-delay-2 { transition-delay: 0.2s; }
-.reveal-delay-3 { transition-delay: 0.3s; }
-
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@keyframes fadeInDown {
-  from { opacity: 0; transform: translateY(-16px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* =============================================
-   PROGRESS BAR TOP
-   ============================================= */
-.progress-bar-top {
-  position: fixed;
-  top: 0; left: 0;
-  height: 3px;
-  background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
-  z-index: 2000;
-  transition: width 0.1s linear;
-}
-
-/* =============================================
-   RESPONSIVE
-   ============================================= */
-@media (max-width: 1024px) {
-  .about-grid { grid-template-columns: 1fr; gap: 48px; }
-  .services-grid { grid-template-columns: repeat(2, 1fr); }
-  .counters-grid { grid-template-columns: repeat(2, 1fr); }
-  .testimonials-track { grid-template-columns: repeat(2, 1fr); }
-}
-
-@media (max-width: 768px) {
-  nav { padding: 8px 14px; gap: 4px; }
-  .nav-link { display: none; }
-  .nav-link.mobile-show { display: inline-block; }
-  .hero-title { letter-spacing: -2px; }
-  .float-card { display: none; }
-  .services-grid { grid-template-columns: 1fr; }
-  .portfolio-grid { grid-template-columns: 1fr; }
-  .counters-grid { grid-template-columns: repeat(2, 1fr); }
-  .testimonials-track { grid-template-columns: 1fr; }
-  .cta-box { padding: 48px 28px; }
-  .form-grid { grid-template-columns: 1fr; }
-  .cursor, .cursor-dot { display: none; }
-}
-
-/* =============================================
-   MARQUEE
-   ============================================= */
-.marquee-section {
-  padding: 40px 0;
-  overflow: hidden;
-  background: var(--bg-2);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-}
-.marquee-track {
-  display: flex;
-  gap: 48px;
-  animation: marquee 30s linear infinite;
-  white-space: nowrap;
-}
-.marquee-track:hover { animation-play-state: paused; }
-.marquee-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--text-3);
-  transition: color var(--transition);
-}
-.marquee-item:hover { color: var(--accent); }
-.marquee-item span { font-size: 20px; }
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
-/* =============================================
-   PARTICLES DOT GRID
-   ============================================= */
-.dot-grid {
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(circle, var(--text-3) 1px, transparent 1px);
-  background-size: 40px 40px;
-  opacity: 0.3;
-  pointer-events: none;
-  mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
-}
-
-/* =============================================
-   GLOW ORBS
-   ============================================= */
-.glow-orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(80px);
-  pointer-events: none;
-  opacity: 0.35;
-}
-
-/* =============================================
-   INTERACTIVE AI SKILLS
-   ============================================= */
-.ai-skills-visual {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-/* =============================================
-   SECTION DIVIDER
-   ============================================= */
-.section-divider {
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--border), transparent);
-  max-width: 1200px;
-  margin: 0 auto;
-}
+:root{--primary:#2D5A4A;--primary-light:#3D7A64;--accent:#C9A962;--accent-light:#D4B978;--sand:#F5F1E8;--text-dark:#1A1A1A;--text-muted:#6B6B6B;--radius-sm:8px;--radius-md:16px;--radius-lg:24px;--transition:0.4s cubic-bezier(0.4,0,0.2,1);--font:'Montserrat',sans-serif;--shadow-md:0 8px 32px rgba(0,0,0,0.12);--shadow-lg:0 16px 48px rgba(0,0,0,0.16)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--font);background:var(--sand);color:var(--text-dark);line-height:1.6;overflow-x:hidden}
+::-webkit-scrollbar{width:8px}::-webkit-scrollbar-track{background:var(--sand)}::-webkit-scrollbar-thumb{background:var(--primary);border-radius:99px}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(255,255,255,0.95);backdrop-filter:blur(20px);padding:16px 48px;display:flex;justify-content:space-between;align-items:center;transition:all var(--transition);box-shadow:0 2px 20px rgba(0,0,0,0.05)}
+nav.scrolled{padding:12px 48px;background:rgba(255,255,255,0.98);box-shadow:0 4px 30px rgba(0,0,0,0.1)}
+.logo{font-size:24px;font-weight:800;color:var(--primary);text-decoration:none;letter-spacing:-1px;display:flex;align-items:center;gap:8px}
+.logo-icon{width:40px;height:40px;background:linear-gradient(135deg,var(--primary),var(--primary-light));border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-link{color:var(--text-dark);text-decoration:none;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:1px;transition:color var(--transition);position:relative}
+.nav-link::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--accent);transition:width var(--transition)}
+.nav-link:hover{color:var(--primary)}.nav-link:hover::after{width:100%}
+.btn-book{background:linear-gradient(135deg,var(--primary),var(--primary-light));color:#fff;border:none;border-radius:999px;padding:12px 28px;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:1px;cursor:pointer;transition:all var(--transition);text-decoration:none}
+.btn-book:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(45,90,74,0.3)}
+.mobile-toggle{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px}
+.mobile-toggle span{width:24px;height:2px;background:var(--primary);transition:all var(--transition)}
+#hero{min-height:100vh;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-bg{position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(135deg,rgba(45,90,74,0.8),rgba(45,90,74,0.4)),url('https://images.unsplash.com/photo-1449156493391-d2cfa28e468b?w=1920&q=80') center/cover no-repeat;z-index:0;animation:slowZoom 20s ease-in-out infinite alternate}
+@keyframes slowZoom{from{transform:scale(1)}to{transform:scale(1.1)}}
+.hero-content{position:relative;z-index:1;text-align:center;color:#fff;padding:0 24px;max-width:900px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.2);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.3);border-radius:999px;padding:10px 24px;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:2px;margin-bottom:32px;animation:fadeInDown 1s ease both}
+.hero-title{font-size:clamp(48px,8vw,80px);font-weight:800;line-height:1.1;letter-spacing:-2px;margin-bottom:24px;animation:fadeInUp 1s ease 0.2s both}
+.hero-subtitle{font-size:clamp(18px,2.5vw,24px);font-weight:400;opacity:0.95;margin-bottom:48px;animation:fadeInUp 1s ease 0.4s both}
+.hero-ctas{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;animation:fadeInUp 1s ease 0.6s both}
+.btn-hero-primary{background:var(--accent);color:var(--text-dark);border:none;border-radius:999px;padding:18px 42px;font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:1px;cursor:pointer;transition:all var(--transition);text-decoration:none}
+.btn-hero-primary:hover{background:var(--accent-light);transform:translateY(-3px);box-shadow:0 12px 36px rgba(201,169,98,0.4)}
+.btn-hero-secondary{background:transparent;color:#fff;border:2px solid #fff;border-radius:999px;padding:16px 40px;font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:1px;cursor:pointer;transition:all var(--transition);text-decoration:none}
+.btn-hero-secondary:hover{background:#fff;color:var(--primary);transform:translateY(-3px)}
+.scroll-indicator{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);z-index:1;animation:bounce 2s infinite}
+.scroll-indicator svg{width:32px;height:32px;fill:#fff;opacity:0.7}
+@keyframes bounce{0%,20%,50%,80%,100%{transform:translateX(-50%) translateY(0)}40%{transform:translateX(-50%) translateY(-10px)}60%{transform:translateX(-50%) translateY(-5px)}}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeInDown{from{opacity:0;transform:translateY(-40px)}to{opacity:1;transform:translateY(0)}}
+section{padding:100px 24px;position:relative}
+.section-header{text-align:center;margin-bottom:64px}
+.section-label{display:inline-block;font-size:13px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+.section-title{font-size:clamp(36px,5vw,56px);font-weight:800;letter-spacing:-2px;line-height:1.1;color:var(--primary);margin-bottom:20px}
+.section-desc{font-size:18px;color:var(--text-muted);max-width:600px;margin:0 auto;line-height:1.8}
+#about{background:#fff}.about-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about-image{position:relative;border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-lg)}
+.about-image img{width:100%;height:500px;object-fit:cover;transition:transform var(--transition)}
+.about-image:hover img{transform:scale(1.05)}
+.about-text{font-size:17px;color:var(--text-muted);line-height:1.9;margin-bottom:32px}
+.about-features{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:32px}
+.about-feature{display:flex;align-items:center;gap:12px}
+.about-feature-icon{width:48px;height:48px;background:linear-gradient(135deg,var(--primary),var(--primary-light));border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;flex-shrink:0}
+.about-feature-text{font-size:15px;font-weight:600;color:var(--text-dark)}
+#cabins{background:var(--sand)}.cabins-grid{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:32px}
+.cabin-card{background:#fff;border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-md);transition:all var(--transition);cursor:pointer}
+.cabin-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg)}
+.cabin-image{position:relative;height:280px;overflow:hidden}
+.cabin-image img{width:100%;height:100%;object-fit:cover;transition:transform var(--transition)}
+.cabin-card:hover .cabin-image img{transform:scale(1.1)}
+.cabin-badge{position:absolute;top:16px;right:16px;background:var(--accent);color:var(--text-dark);padding:6px 14px;border-radius:999px;font-size:12px;font-weight:700;text-transform:uppercase}
+.cabin-content{padding:28px}
+.cabin-name{font-size:24px;font-weight:700;color:var(--primary);margin-bottom:8px}
+.cabin-desc{font-size:15px;color:var(--text-muted);line-height:1.7;margin-bottom:20px}
+.cabin-features{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.cabin-feature{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text-muted)}
+.cabin-feature svg{width:18px;height:18px;fill:var(--primary)}
+.cabin-footer{display:flex;justify-content:space-between;align-items:center;padding-top:20px;border-top:1px solid rgba(0,0,0,0.08)}
+.cabin-price{font-size:22px;font-weight:800;color:var(--primary)}
+.cabin-price span{font-size:14px;font-weight:500;color:var(--text-muted)}
+.btn-cabin{background:var(--primary);color:#fff;border:none;border-radius:999px;padding:12px 24px;font-size:13px;font-weight:700;text-transform:uppercase;cursor:pointer;transition:all var(--transition)}
+.btn-cabin:hover{background:var(--primary-light);transform:scale(1.05)}
+#services{background:#fff}.services-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:32px}
+.service-card{background:var(--sand);border-radius:var(--radius-lg);padding:40px 32px;text-align:center;transition:all var(--transition);cursor:pointer}
+.service-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg);background:linear-gradient(135deg,var(--primary),var(--primary-light))}
+.service-card:hover .service-icon{background:rgba(255,255,255,0.2);color:#fff}
+.service-card:hover .service-title,.service-card:hover .service-desc{color:#fff}
+.service-icon{width:80px;height:80px;margin:0 auto 24px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;transition:all var(--transition)}
+.service-title{font-size:20px;font-weight:700;color:var(--primary);margin-bottom:12px}
+.service-desc{font-size:15px;color:var(--text-muted);line-height:1.7}
+#booking{background:linear-gradient(135deg,var(--primary),var(--primary-light));color:#fff}
+#booking .section-label{color:var(--accent)}#booking .section-title{color:#fff}#booking .section-desc{color:rgba(255,255,255,0.9)}
+.booking-container{max-width:1000px;margin:0 auto;background:#fff;border-radius:var(--radius-lg);padding:48px;box-shadow:var(--shadow-lg)}
+.booking-form{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-bottom:32px}
+.form-group{display:flex;flex-direction:column;gap:8px}.form-group.full-width{grid-column:1/-1}
+.form-label{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text-dark)}
+.form-input,.form-select{padding:16px 20px;border:2px solid rgba(0,0,0,0.1);border-radius:var(--radius-sm);font-size:15px;font-family:var(--font);transition:all var(--transition);background:#fff}
+.form-input:focus,.form-select:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 4px rgba(45,90,74,0.1)}
+.availability-result{background:var(--sand);border-radius:var(--radius-md);padding:32px;text-align:center;display:none}
+.availability-result.show{display:block;animation:fadeInUp 0.5s ease both}
+.availability-icon{font-size:64px;margin-bottom:16px}
+.availability-title{font-size:24px;font-weight:700;color:var(--primary);margin-bottom:8px}
+.availability-text{font-size:16px;color:var(--text-muted);margin-bottom:24px}
+.available-cabins{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:24px}
+.cabin-option{background:#fff;padding:16px 24px;border-radius:var(--radius-sm);border:2px solid transparent;cursor:pointer;transition:all var(--transition)}
+.cabin-option:hover,.cabin-option.selected{border-color:var(--accent);background:var(--accent);color:var(--text-dark)}
+.cabin-option-name{font-size:15px;font-weight:700}.cabin-option-price{font-size:13px;opacity:0.8}
+.btn-check{background:var(--accent);color:var(--text-dark);border:none;border-radius:999px;padding:16px 42px;font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:1px;cursor:pointer;transition:all var(--transition);grid-column:1/-1}
+.btn-check:hover{background:var(--accent-light);transform:translateY(-2px);box-shadow:0 8px 24px rgba(201,169,98,0.4)}
+#gallery{background:var(--sand);padding:100px 0}.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.gallery-item{position:relative;height:300px;overflow:hidden;cursor:pointer}
+.gallery-item:nth-child(1){grid-column:span 2;grid-row:span 2;height:608px}.gallery-item:nth-child(6){grid-column:span 2}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform var(--transition)}
+.gallery-item:hover img{transform:scale(1.1)}
+.gallery-overlay{position:absolute;inset:0;background:rgba(45,90,74,0.7);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity var(--transition)}
+.gallery-item:hover .gallery-overlay{opacity:1}.gallery-icon{font-size:48px;color:#fff}
+#contacts{background:#fff}.contacts-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.contact-item{display:flex;align-items:flex-start;gap:20px;margin-bottom:32px}
+.contact-icon{width:56px;height:56px;background:linear-gradient(135deg,var(--primary),var(--primary-light));border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px;flex-shrink:0}
+.contact-text{flex:1}.contact-label{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);margin-bottom:4px}
+.contact-value{font-size:18px;font-weight:600;color:var(--primary)}
+.social-links{display:flex;gap:12px;margin-top:32px}
+.social-link{width:48px;height:48px;background:var(--sand);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--primary);font-size:20px;text-decoration:none;transition:all var(--transition)}
+.social-link:hover{background:var(--primary);color:#fff;transform:translateY(-4px)}
+.contact-map{border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-lg);height:400px}
+.contact-map iframe{width:100%;height:100%;border:none}
+footer{background:var(--primary);color:#fff;padding:60px 24px 30px}
+.footer-content{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:48px;margin-bottom:48px}
+.footer-logo{font-size:24px;font-weight:800;margin-bottom:16px;display:block}
+.footer-desc{font-size:15px;opacity:0.8;line-height:1.8}
+.footer-title{font-size:16px;font-weight:700;margin-bottom:20px;text-transform:uppercase;letter-spacing:1px}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:12px}
+.footer-link{color:rgba(255,255,255,0.8);text-decoration:none;font-size:15px;transition:color var(--transition)}
+.footer-link:hover{color:var(--accent)}
+.footer-bottom{max-width:1200px;margin:0 auto;padding-top:30px;border-top:1px solid rgba(255,255,255,0.1);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
+.footer-copyright{font-size:14px;opacity:0.7}.footer-legal{display:flex;gap:24px}
+.footer-legal a{color:rgba(255,255,255,0.8);text-decoration:none;font-size:14px}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.7);backdrop-filter:blur(8px);z-index:2000;display:none;align-items:center;justify-content:center;padding:24px}
+.modal-overlay.show{display:flex;animation:fadeIn 0.3s ease both}
+.modal{background:#fff;border-radius:var(--radius-lg);max-width:500px;width:100%;padding:40px;position:relative;animation:slideUp 0.4s ease both}
+.modal-close{position:absolute;top:20px;right:20px;width:36px;height:36px;background:var(--sand);border:none;border-radius:50%;cursor:pointer;font-size:20px;color:var(--text-dark);transition:all var(--transition)}
+.modal-close:hover{background:var(--primary);color:#fff}
+.modal-title{font-size:28px;font-weight:800;color:var(--primary);margin-bottom:8px}
+.modal-subtitle{font-size:15px;color:var(--text-muted);margin-bottom:32px}
+.modal-form{display:flex;flex-direction:column;gap:20px}
+.btn-submit{background:linear-gradient(135deg,var(--primary),var(--primary-light));color:#fff;border:none;border-radius:999px;padding:16px;font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:1px;cursor:pointer;transition:all var(--transition)}
+.btn-submit:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(45,90,74,0.3)}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}@keyframes slideUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:1024px){.about-grid,.contacts-grid{grid-template-columns:1fr;gap:48px}.about-image{order:-1}.gallery-grid{grid-template-columns:repeat(2,1fr)}.gallery-item:nth-child(1){grid-column:span 2;height:400px}.footer-content{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:768px){nav{padding:16px 24px}.nav-links{position:fixed;top:70px;left:0;right:0;background:#fff;flex-direction:column;padding:32px;gap:16px;box-shadow:var(--shadow-lg);transform:translateY(-100%);opacity:0;pointer-events:none;transition:all var(--transition)}.nav-links.active{transform:translateY(0);opacity:1;pointer-events:all}.mobile-toggle{display:flex}.btn-book-nav{display:none}.cabins-grid,.services-grid{grid-template-columns:1fr}.booking-form{grid-template-columns:1fr}.gallery-grid{grid-template-columns:1fr}.gallery-item:nth-child(1),.gallery-item:nth-child(6){grid-column:span 1;height:300px}.footer-content{grid-template-columns:1fr;gap:32px}.footer-bottom{flex-direction:column;text-align:center}}
 </style>
 </head>
 <body>
-
-<!-- CURSOR -->
-<div class="cursor" id="cursor"></div>
-<div class="cursor-dot" id="cursor-dot"></div>
-
-<!-- PROGRESS BAR -->
-<div class="progress-bar-top" id="progress-bar"></div>
-
-<!-- BACKGROUND CANVAS -->
-<canvas id="bg-canvas"></canvas>
-
-<!-- TOAST CONTAINER -->
-<div class="toast-container" id="toast-container"></div>
-
-<!-- SCROLL TOP -->
-<button class="scroll-top" id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
-
-<!-- =============================================
-     NAVIGATION
-     ============================================= -->
-<nav id="nav">
-  <span class="nav-logo">ЕШ</span>
-  <a class="nav-link mobile-show" href="#about">Обо мне</a>
-  <a class="nav-link" href="#services">Услуги</a>
-  <a class="nav-link" href="#portfolio">Портфолио</a>
-  <a class="nav-link" href="#process">Процесс</a>
-  <a class="nav-link" href="#ai-demo">AI Демо</a>
-  <div class="nav-actions">
-    <button class="theme-btn" id="theme-btn" title="Переключить тему">🌙</button>
-    <button class="btn-contact-nav" onclick="openModal()">Связаться</button>
-  </div>
+<nav>
+<a href="#" class="logo"><div class="logo-icon">🏔️</div>Тургояк Lodge</a>
+<ul class="nav-links">
+<li><a href="#about" class="nav-link">О нас</a></li>
+<li><a href="#cabins" class="nav-link">Домики</a></li>
+<li><a href="#services" class="nav-link">Услуги</a></li>
+<li><a href="#gallery" class="nav-link">Галерея</a></li>
+<li><a href="#contacts" class="nav-link">Контакты</a></li>
+</ul>
+<a href="#booking" class="btn-book btn-book-nav">Забронировать</a>
+<button class="mobile-toggle" aria-label="Меню"><span></span><span></span><span></span></button>
 </nav>
 
-<!-- =============================================
-     HERO
-     ============================================= -->
-<section id="hero" class="section">
-  <div class="dot-grid"></div>
-  <div class="glow-orb" style="width:500px;height:500px;background:var(--accent);top:-100px;left:-100px;"></div>
-  <div class="glow-orb" style="width:400px;height:400px;background:var(--accent-2);bottom:-100px;right:-100px;"></div>
-
-  <!-- Floating cards -->
-  <div class="hero-floating" style="position:fixed;inset:0;pointer-events:none;">
-    <div class="float-card"><span>🤖</span> GPT-5.4 Integration</div>
-    <div class="float-card"><span>⚡</span> Claude Sonnet API</div>
-    <div class="float-card"><span>🧠</span> Fine-tuning Моделей</div>
-    <div class="float-card"><span>🚀</span> Deploy за 24ч</div>
-  </div>
-
-  <div style="position:relative;z-index:2;max-width:900px;margin:0 auto;">
-    <div class="hero-badge">
-      <span class="dot"></span>
-      Доступен для новых проектов · Опыт 3+ лет
-    </div>
-
-    <h1 class="hero-title">
-      <span class="line">Евгений Шед</span>
-      <span class="line gradient">AI-Разработчик</span>
-      <span class="line" style="font-size:0.55em;font-weight:400;color:var(--text-2);letter-spacing:-1px;">& IT-специалист нового поколения</span>
-    </h1>
-
-    <p class="hero-sub">
-      Интегрирую LLM, строю AI-агентов, обучаю собственные модели и деплою готовые решения — от идеи до продакшена.
-    </p>
-
-    <div class="hero-ctas">
-      <button class="btn-primary" onclick="openModal()">
-        <span>🚀</span>
-        <span>Обсудить проект</span>
-      </button>
-      <a class="btn-secondary" href="#portfolio">
-        <span>Посмотреть работы</span>
-        <span>↓</span>
-      </a>
-    </div>
-
-    <div class="hero-stats">
-      <div class="hero-stat">
-        <span class="hero-stat-num" data-target="50">0</span>
-        <span class="hero-stat-label">Проектов завершено</span>
-      </div>
-      <div class="hero-stat">
-        <span class="hero-stat-num" data-target="3">0</span>
-        <span class="hero-stat-label">Года опыта в AI</span>
-      </div>
-      <div class="hero-stat">
-        <span class="hero-stat-num" data-target="12">0</span>
-        <span class="hero-stat-label">AI моделей интегрировано</span>
-      </div>
-      <div class="hero-stat">
-        <span class="hero-stat-num" data-target="100">0</span>
-        <span class="hero-stat-label">% довольных клиентов</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- =============================================
-     MARQUEE
-     ============================================= -->
-<div class="marquee-section">
-  <div class="marquee-track" id="marquee">
-    <div class="marquee-item"><span>🤖</span> GPT-5.4</div>
-    <div class="marquee-item"><span>🧠</span> Claude 4.6</div>
-    <div class="marquee-item"><span>💎</span> Gemini</div>
-    <div class="marquee-item"><span>🎨</span> Nano Banana 2</div>
-    <div class="marquee-item"><span>🎵</span> Suno AI</div>
-    <div class="marquee-item"><span>⚡</span> Cursor AI</div>
-    <div class="marquee-item"><span>🔧</span> Fine-tuning</div>
-    <div class="marquee-item"><span>🚀</span> AI-агенты</div>
-    <div class="marquee-item"><span>📊</span> Датасеты</div>
-    <div class="marquee-item"><span>🛡️</span> API интеграция</div>
-    <div class="marquee-item"><span>🌐</span> Деплой</div>
-    <div class="marquee-item"><span>💾</span> Базы данных</div>
-    <!-- duplicate -->
-    <div class="marquee-item"><span>🤖</span> GPT-5.4</div>
-    <div class="marquee-item"><span>🧠</span> Claude 4.6</div>
-    <div class="marquee-item"><span>💎</span> Gemini</div>
-    <div class="marquee-item"><span>🎨</span> Nano Banana 2</div>
-    <div class="marquee-item"><span>🎵</span> Suno AI</div>
-    <div class="marquee-item"><span>⚡</span> Cursor AI</div>
-    <div class="marquee-item"><span>🔧</span> Fine-tuning</div>
-    <div class="marquee-item"><span>🚀</span> AI-агенты</div>
-    <div class="marquee-item"><span>📊</span> Датасеты</div>
-    <div class="marquee-item"><span>🛡️</span> API интеграция</div>
-    <div class="marquee-item"><span>🌐</span> Деплой</div>
-    <div class="marquee-item"><span>💾</span> Базы данных</div>
-  </div>
+<section id="hero">
+<div class="hero-bg"></div>
+<div class="hero-content">
+<div class="hero-badge"><span>✨</span>Глэмпинг премиум класса</div>
+<h1 class="hero-title">Отдых у озера<br>Тургояк</h1>
+<p class="hero-subtitle">Уютные домики в окружении природы. Мангальные зоны, катамараны и незабываемые впечатления.</p>
+<div class="hero-ctas">
+<a href="#booking" class="btn-hero-primary">Забронировать</a>
+<a href="#cabins" class="btn-hero-secondary">Наши домики</a>
 </div>
-
-<!-- =============================================
-     ABOUT
-     ============================================= -->
-<section id="about" class="section">
-  <div style="max-width:1200px;margin:0 auto;padding:120px 24px;">
-    <div class="section-header reveal">
-      <span class="section-label">Обо мне</span>
-      <h2 class="section-title">Я превращаю идеи<br>в рабочие AI-продукты</h2>
-      <p class="section-desc">Полный цикл — от анализа задачи до деплоя готового решения на сервер</p>
-    </div>
-
-    <div class="about-grid">
-      <div class="about-content reveal">
-        <p class="about-intro">
-          Привет! Я Евгений — AI-разработчик с 3+ годами практики в интеграции LLM-моделей, построении автономных агентов и fine-tuning нейронных сетей под бизнес-задачи.
-        </p>
-        <p class="about-intro" style="margin-top:-8px;">
-          Работаю с самыми передовыми моделями: GPT-5.4, Claude 4.6, Gemini — и умею не только подключить API, но и глубоко настроить модель под конкретный продукт.
-        </p>
-
-        <div class="ai-skills-visual" style="margin-top:40px;">
-          <h3 style="font-size:18px;font-weight:700;margin-bottom:20px;letter-spacing:-0.5px;">Технические навыки</h3>
-          <div class="skill-bars">
-            <div class="skill-bar-item">
-              <div class="skill-bar-header">
-                <span>LLM интеграция & API</span>
-                <span class="skill-bar-pct">97%</span>
-              </div>
-              <div class="skill-bar-track"><div class="skill-bar-fill" data-pct="97"></div></div>
-            </div>
-            <div class="skill-bar-item">
-              <div class="skill-bar-header">
-                <span>Fine-tuning & Обучение моделей</span>
-                <span class="skill-bar-pct">90%</span>
-              </div>
-              <div class="skill-bar-track"><div class="skill-bar-fill" data-pct="90"></div></div>
-            </div>
-            <div class="skill-bar-item">
-              <div class="skill-bar-header">
-                <span>AI-агенты & Автоматизация</span>
-                <span class="skill-bar-pct">94%</span>
-              </div>
-              <div class="skill-bar-track"><div class="skill-bar-fill" data-pct="94"></div></div>
-            </div>
-            <div class="skill-bar-item">
-              <div class="skill-bar-header">
-                <span>Backend & Деплой</span>
-                <span class="skill-bar-pct">88%</span>
-              </div>
-              <div class="skill-bar-track"><div class="skill-bar-fill" data-pct="88"></div></div>
-            </div>
-            <div class="skill-bar-item">
-              <div class="skill-bar-header">
-                <span>Мультимодальность (аудио, графика)</span>
-                <span class="skill-bar-pct">85%</span>
-              </div>
-              <div class="skill-bar-track"><div class="skill-bar-fill" data-pct="85"></div></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="reveal reveal-delay-1">
-        <h3 style="font-size:18px;font-weight:700;margin-bottom:24px;letter-spacing:-0.5px;">Технологический стек</h3>
-        <div class="stack-grid">
-          <div class="stack-card"><span class="stack-card-icon">🤖</span><div class="stack-card-name">GPT-5.4</div><div class="stack-card-type">OpenAI</div></div>
-          <div class="stack-card"><span class="stack-card-icon">🧠</span><div class="stack-card-name">Claude 4.6</div><div class="stack-card-type">Anthropic</div></div>
-          <div class="stack-card"><span class="stack-card-icon">💎</span><div class="stack-card-name">Gemini</div><div class="stack-card-type">Google</div></div>
-          <div class="stack-card"><span class="stack-card-icon">🎨</span><div class="stack-card-name">Nano Banana 2</div><div class="stack-card-type">Графика</div></div>
-          <div class="stack-card"><span class="stack-card-icon">🎵</span><div class="stack-card-name">Suno</div><div class="stack-card-type">Аудио AI</div></div>
-          <div class="stack-card"><span class="stack-card-icon">⚡</span><div class="stack-card-name">Cursor</div><div class="stack-card-type">AI Кодинг</div></div>
-          <div class="stack-card"><span class="stack-card-icon">🔌</span><div class="stack-card-name">API</div><div class="stack-card-type">Интеграция</div></div>
-          <div class="stack-card"><span class="stack-card-icon">🗄️</span><div class="stack-card-name">Базы данных</div><div class="stack-card-type">SQL / NoSQL</div></div>
-          <div class="stack-card"><span class="stack-card-icon">🚀</span><div class="stack-card-name">Деплой</div><div class="stack-card-type">Серверы</div></div>
-        </div>
-      </div>
-    </div>
-  </div>
+</div>
+<div class="scroll-indicator"><svg viewBox="0 0 24 24"><path d="M12 4v16m0 0l-6-6m6 6l6-6"/></svg></div>
 </section>
 
-<!-- =============================================
-     SERVICES
-     ============================================= -->
-<section id="services" class="section">
-  <div style="max-width:1200px;margin:0 auto;padding:120px 24px;">
-    <div class="section-header reveal">
-      <span class="section-label">Услуги</span>
-      <h2 class="section-title">Что я умею<br>для вашего бизнеса</h2>
-      <p class="section-desc">Полный спектр AI-разработки — от простых интеграций до сложных автономных систем</p>
-    </div>
-
-    <div class="services-grid">
-      <div class="service-card reveal">
-        <div class="service-icon">🤖</div>
-        <h3 class="service-title">LLM Интеграция</h3>
-        <p class="service-desc">Внедрение GPT-5.4, Claude, Gemini в ваш сайт или приложение через API. Быстро, надёжно, с полной документацией.</p>
-        <ul class="service-features">
-          <li>Подключение к любому API</li>
-          <li>Контекстные диалоги и память</li>
-          <li>Стриминг ответов в реальном времени</li>
-          <li>Оптимизация токенов и расходов</li>
-        </ul>
-      </div>
-
-      <div class="service-card reveal reveal-delay-1">
-        <div class="service-icon">🧬</div>
-        <h3 class="service-title">Fine-tuning Моделей</h3>
-        <p class="service-desc">Сбор датасетов, разметка данных, обучение и тонкая настройка нейросетей под специфику вашей отрасли.</p>
-        <ul class="service-features">
-          <li>Сбор и очистка датасетов</li>
-          <li>Разметка и аугментация данных</li>
-          <li>Fine-tuning на кастомных данных</li>
-          <li>Валидация и тестирование качества</li>
-        </ul>
-      </div>
-
-      <div class="service-card reveal reveal-delay-2">
-        <div class="service-icon">🤝</div>
-        <h3 class="service-title">AI-Агенты</h3>
-        <p class="service-desc">Проектирование и разработка автономных агентов, которые выполняют сложные многошаговые задачи без участия человека.</p>
-        <ul class="service-features">
-          <li>Цепочки промптов (prompt chains)</li>
-          <li>Инструментальные агенты с Tool Use</li>
-          <li>Multi-agent системы</li>
-          <li>Мониторинг и логирование</li>
-        </ul>
-      </div>
-
-      <div class="service-card reveal">
-        <div class="service-icon">🎨</div>
-        <h3 class="service-title">Мультимодальный AI</h3>
-        <p class="service-desc">Работа с графикой через Nano Banana 2, генерация аудио через Suno, обработка изображений и видео.</p>
-        <ul class="service-features">
-          <li>Генерация изображений по тексту</li>
-          <li>Создание музыки и звука</li>
-          <li>Анализ и обработка изображений</li>
-          <li>Видео-аналитика</li>
-        </ul>
-      </div>
-
-      <div class="service-card reveal reveal-delay-1">
-        <div class="service-icon">🚀</div>
-        <h3 class="service-title">Деплой & Инфраструктура</h3>
-        <p class="service-desc">Настройка серверов, контейнеризация, CI/CD и деплой AI-решений в продакшен с гарантией стабильной работы.</p>
-        <ul class="service-features">
-          <li>Настройка серверов и хостинга</li>
-          <li>Деплой AI-сервисов</li>
-          <li>Управление базами данных</li>
-          <li>Мониторинг и масштабирование</li>
-        </ul>
-      </div>
-
-      <div class="service-card reveal reveal-delay-2">
-        <div class="service-icon">📈</div>
-        <h3 class="service-title">Автоматизация Процессов</h3>
-        <p class="service-desc">Замена дорогостоящих ручных процессов умными AI-агентами. Экономия времени, денег и человеческих ресурсов.</p>
-        <ul class="service-features">
-          <li>Аудит текущих процессов</li>
-          <li>Разработка AI-ботов и воркфлоу</li>
-          <li>Интеграция с CRM и ERP</li>
-          <li>ROI-анализ автоматизации</li>
-        </ul>
-      </div>
-    </div>
-  </div>
+<section id="about">
+<div class="section-header">
+<span class="section-label">О НАС</span>
+<h2 class="section-title">Добро пожаловать в Тургояк Lodge</h2>
+<p class="section-desc">Идеальное место для отдыха вдали от городской суеты</p>
+</div>
+<div class="about-grid">
+<div class="about-image"><img src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?w=800&q=80" alt="Озеро Тургояк"></div>
+<div class="about-content">
+<p class="about-text">Наш глэмпинг расположен в живописном месте недалеко от города Миасс, на берегу легендарного озера Тургояк. Мы создали идеальные условия для тех, кто хочет быть ближе к природе, не жертвуя комфортом.</p>
+<p class="about-text">Каждый наш домик оборудован всем необходимым для комфортного проживания. Наслаждайтесь свежим воздухом, кристально чистой водой озера и потрясающими видами Уральских гор.</p>
+<div class="about-features">
+<div class="about-feature"><div class="about-feature-icon">🌲</div><div class="about-feature-text">Экологически чистый район</div></div>
+<div class="about-feature"><div class="about-feature-icon">🏖️</div><div class="about-feature-text">Собственный пляж</div></div>
+<div class="about-feature"><div class="about-feature-icon">🔥</div><div class="about-feature-text">Мангальные зоны</div></div>
+<div class="about-feature"><div class="about-feature-icon">🚣</div><div class="about-feature-text">Прокат катамаранов</div></div>
+</div>
+</div>
+</div>
 </section>
 
-<!-- =============================================
-     PORTFOLIO
-     ============================================= -->
-<section id="portfolio" class="section" style="background:var(--bg);">
-  <div style="max-width:1200px;margin:0 auto;padding:120px 24px;">
-    <div class="section-header reveal">
-      <span class="section-label">Портфолио</span>
-      <h2 class="section-title">Реальные проекты,<br>реальные результаты</h2>
-      <p class="section-desc">Сайты, созданные с нуля — кликните на карточку чтобы открыть демо</p>
-    </div>
-
-    <div class="portfolio-filter reveal">
-      <button class="filter-btn active" data-filter="all">Все проекты</button>
-      <button class="filter-btn" data-filter="saas">SaaS</button>
-      <button class="filter-btn" data-filter="ecom">Интернет-магазин</button>
-      <button class="filter-btn" data-filter="corp">Корпоративный</button>
-      <button class="filter-btn" data-filter="ai">AI-сервисы</button>
-    </div>
-
-    <div class="portfolio-grid">
-
-      <!-- CRM -->
-      <div class="portfolio-card reveal" data-category="saas" onclick="openDemo('crm')">
-        <div class="portfolio-preview" style="background:linear-gradient(135deg,#1a1a2e,#16213e);">
-          <div style="padding:20px;height:100%;display:flex;flex-direction:column;gap:12px;">
-            <div style="display:flex;gap:8px;align-items:center;margin-bottom:4px;">
-              <div style="width:28px;height:28px;background:#6C63FF;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px;">📊</div>
-              <span style="color:#fff;font-size:13px;font-weight:700;">NeuroCRM</span>
-              <div style="margin-left:auto;display:flex;gap:6px;">
-                <div style="width:8px;height:8px;background:#FF5F57;border-radius:50%;"></div>
-                <div style="width:8px;height:8px;background:#FFBD2E;border-radius:50%;"></div>
-                <div style="width:8px;height:8px;background:#28CA41;border-radius:50%;"></div>
-              </div>
-            </div>
-            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
-              <div style="background:rgba(108,99,255,0.2);border:1px solid rgba(108,99,255,0.3);border-radius:8px;padding:10px;text-align:center;"><div style="font-size:18px;font-weight:800;color:#A0A0FF;">247</div><div style="font-size:9px;color:rgba(255,255,255,0.5);">Лиды</div></div>
-              <div style="background:rgba(67,217,173,0.15);border:1px solid rgba(67,217,173,0.3);border-radius:8px;padding:10px;text-align:center;"><div style="font-size:18px;font-weight:800;color:#43D9AD;">₽2.4М</div><div style="font-size:9px;color:rgba(255,255,255,0.5);">Выручка</div></div>
-              <div style="background:rgba(255,101,132,0.15);border:1px solid rgba(255,101,132,0.3);border-radius:8px;padding:10px;text-align:center;"><div style="font-size:18px;font-weight:800;color:#FF6584;">84%</div><div style="font-size:9px;color:rgba(255,255,255,0.5);">Win Rate</div></div>
-            </div>
-            <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);border-radius:8px;padding:12px;flex:1;">
-              <div style="font-size:10px;color:rgba(255,255,255,0.4);margin-bottom:8px;text-transform:uppercase;letter-spacing:1px;">Последние сделки</div>
-              <div style="display:flex;flex-direction:column;gap:6px;">
-                <div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:11px;color:rgba(255,255,255,0.7);">ООО Техснаб</span><span style="font-size:11px;color:#43D9AD;font-weight:700;">+₽480К</span></div>
-                <div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:11px;color:rgba(255,255,255,0.7);">АО Стройгрупп</span><span style="font-size:11px;color:#6C63FF;font-weight:700;">В работе</span></div>
-                <div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:11px;color:rgba(255,255,255,0.7);">ИП Морозов А.С.</span><span style="font-size:11px;color:#FFBD2E;font-weight:700;">Переговоры</span></div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="portfolio-open-btn">↗</div>
-        <div class="portfolio-info">
-          <div class="portfolio-tags">
-            <span class="portfolio-tag">SaaS</span>
-            <span class="portfolio-tag">CRM</span>
-            <span class="portfolio-tag">AI</span>
-          </div>
-          <h3 class="portfolio-title">NeuroCRM — AI CRM-Система</h3>
-          <p class="portfolio-desc">Умная CRM с AI-аналитикой сделок, автоматической классификацией лидов и предсказанием вероятности закрытия.</p>
-          <div class="portfolio-link">Открыть демо →</div>
-        </div>
-      </div>
-
-      <!-- REAL ESTATE -->
-      <div class="portfolio-card reveal reveal-delay-1" data-category="corp" onclick="openDemo('realestate')">
-        <div class="portfolio-preview" style="background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);">
-          <div style="padding:20px;height:100%;display:flex;flex-direction:column;gap:12px;">
-            <div style="display:flex;gap:8px;align-items:center;margin-bottom:4px;">
-              <div style="width:28px;height:28px;background:#FFD700;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px;">🏠</div>
-              <span style="color:#fff;font-size:13px;font-weight:700;">PrimeEstate</span>
-              <div style="margin-left:auto;font-size:10px;color:rgba(255,215,0,0.8);font-weight:700;background:rgba(255,215,0,0.15);padding:3px 8px;border-radius:99px;border:1px solid rgba(255,215,0,0.3);">Premium</div>
-            </div>
-            <div style="background:rgba(255,255,255,0.05);border-radius:10px;padding:12px;display:flex;gap:10px;align-items:center;">
-              <div style="width:60px;height:60px;background:linear-gradient(135deg,#FFD700,#FF8C00);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0;">🏢</div>
-              <div>
-                <div style="font-size:12px;color:#FFD700;font-weight:700;">ЖК "Горизонт"</div>
-                <div style="font-size:10px;color:rgba(255,255,255,0.5);">Москва, Пресненский р-н</div>
-                <div style="font-size:14px;color:#fff;font-weight:800;margin-top:4px;">от ₽18,5 млн</div>
-              </div>
-            </div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1;">
-              <div style="background:rgba(255,255,255,0.04);border-radius:8px;padding:10px;"><div style="font-size:9px;color:rgba(255,255,255,0.4);margin-bottom:4px;">Объектов</div><div style="font-size:16px;color:#fff;font-weight:800;">1 240</div></div>
-              <div style="background:rgba(255,255,255,0.04);border-radius:8px;padding:10px;"><div style="font-size:9px;color:rgba(255,255,255,0.4);margin-bottom:4px;">Сделок/мес</div><div style="font-size:16px;color:#FFD700;font-weight:800;">89</div></div>
-              <div style="background:rgba(255,255,255,0.04);border-radius:8px;padding:10px;"><div style="font-size:9px;color:rgba(255,255,255,0.4);margin-bottom:4px;">AI-оценка</div><div style="font-size:14px;color:#43D9AD;font-weight:800;">✓ Активна</div></div>
-              <div style="background:rgba(255,255,255,0.04);border-radius:8px;padding:10px;"><div style="font-size:9px;color:rgba(255,255,255,0.4);margin-bottom:4px;">Рейтинг</div><div style="font-size:14px;color:#FFD700;font-weight:800;">★ 4.9</div></div>
-            </div>
-          </div>
-        </div>
-        <div class="portfolio-open-btn">↗</div>
-        <div class="portfolio-info">
-          <div class="portfolio-tags">
-            <span class="portfolio-tag">Недвижимость</span>
-            <span class="portfolio-tag">AI-оценка</span>
-          </div>
-          <h3 class="portfolio-title">PrimeEstate — Платформа недвижимости</h3>
-          <p class="portfolio-desc">Премиальный агрегатор недвижимости с AI-оценкой стоимости, виртуальными турами и умным подбором объектов.</p>
-          <div class="portfolio-link">Открыть демо →</div>
-        </div>
-      </div>
-
-      <!-- ELECTRO SHOP -->
-      <div class="portfolio-card reveal" data-category="ecom" onclick="openDemo('electro')">
-        <div class="portfolio-preview" style="background:linear-gradient(135deg,#141414,#1a1a1a);">
-          <div style="padding:20px;height:100%;display:flex;flex-direction:column;gap:12px;">
-            <div style="display:flex;gap:8px;align-items:center;margin-bottom:4px;">
-              <div style="width:28px;height:28px;background:#00D4AA;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px;">⚡</div>
-              <span style="color:#fff;font-size:13px;font-weight:700;">VoltMart</span>
-              <div style="margin-left:auto;font-size:10px;color:#00D4AA;font-weight:700;">🛒 24 товара</div>
-            </div>
-            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
-              <div style="background:#1E1E1E;border-radius:8px;padding:8px;text-align:center;">
-                <div style="font-size:24px;margin-bottom:4px;">🔌</div>
-                <div style="font-size:9px;color:rgba(255,255,255,0.6);">Розетки</div>
-                <div style="font-size:11px;color:#00D4AA;font-weight:700;">₽890</div>
-              </div>
-              <div style="background:#1E1E1E;border-radius:8px;padding:8px;text-align:center;border:1px solid rgba(0,212,170,0.4);">
-                <div style="font-size:24px;margin-bottom:4px;">💡</div>
-                <div style="font-size:9px;color:rgba(255,255,255,0.6);">Лампы LED</div>
-                <div style="font-size:11px;color:#00D4AA;font-weight:700;">₽290</div>
-              </div>
-              <div style="background:#1E1E1E;border-radius:8px;padding:8px;text-align:center;">
-                <div style="font-size:24px;margin-bottom:4px;">🔋</div>
-                <div style="font-size:9px;color:rgba(255,255,255,0.6);">Аккумуляторы</div>
-                <div style="font-size:11px;color:#00D4AA;font-weight:700;">₽4500</div>
-              </div>
-            </div>
-            <div style="background:rgba(0,212,170,0.08);border:1px solid rgba(0,212,170,0.2);border-radius:8px;padding:10px;display:flex;justify-content:space-between;align-items:center;">
-              <span style="font-size:11px;color:rgba(255,255,255,0.6);">🤖 AI-рекомендации активны</span>
-              <div style="width:8px;height:8px;background:#00D4AA;border-radius:50%;animation:pulse 2s infinite;"></div>
-            </div>
-            <div style="background:#1E1E1E;border-radius:8px;padding:10px;display:flex;gap:8px;align-items:center;flex:1;">
-              <span style="font-size:20px;">⚙️</span>
-              <div>
-                <div style="font-size:11px;color:#fff;font-weight:600;">Кабель ПВС 3×2.5мм²</div>
-                <div style="font-size:10px;color:rgba(255,255,255,0.4);">В наличии • 500м</div>
-              </div>
-              <div style="margin-left:auto;font-size:13px;color:#00D4AA;font-weight:800;">₽85/м</div>
-            </div>
-          </div>
-        </div>
-        <div class="portfolio-open-btn">↗</div>
-        <div class="portfolio-info">
-          <div class="portfolio-tags">
-            <span class="portfolio-tag">Интернет-магазин</span>
-            <span class="portfolio-tag">E-commerce</span>
-          </div>
-          <h3 class="portfolio-title">VoltMart — Электротовары онлайн</h3>
-          <p class="portfolio-desc">Современный интернет-магазин электрики с AI-рекомендациями, умным поиском и быстрой корзиной покупок.</p>
-          <div class="portfolio-link">Открыть демо →</div>
-        </div>
-      </div>
-
-      <!-- AI PLATFORM -->
-      <div class="portfolio-card reveal reveal-delay-1" data-category="ai saas" onclick="openDemo('aiplatform')">
-        <div class="portfolio-preview" style="background:linear-gradient(135deg,#0A0A1A,#12001A);">
-          <div style="padding:20px;height:100%;display:flex;flex-direction:column;gap:12px;">
-            <div style="display:flex;gap:8px;align-items:center;margin-bottom:4px;">
-              <div style="width:28px;height:28px;background:linear-gradient(135deg,#FF6584,#6C63FF);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px;">🧠</div>
-              <span style="color:#fff;font-size:13px;font-weight:700;">NeuroHub</span>
-              <div style="margin-left:auto;font-size:10px;color:#FF6584;font-weight:700;background:rgba(255,101,132,0.15);padding:3px 8px;border-radius:99px;border:1px solid rgba(255,101,132,0.3);">Beta</div>
-            </div>
-            <div style="background:rgba(108,99,255,0.1);border:1px solid rgba(108,99,255,0.2);border-radius:8px;padding:10px;font-family:monospace;">
-              <div style="font-size:9px;color:rgba(108,99,255,0.8);margin-bottom:4px;">AI AGENT STATUS</div>
-              <div style="display:flex;flex-direction:column;gap:4px;">
-                <div style="display:flex;justify-content:space-between;"><span style="font-size:10px;color:rgba(255,255,255,0.6);">Research Agent</span><span style="font-size:10px;color:#43D9AD;">● Running</span></div>
-                <div style="display:flex;justify-content:space-between;"><span style="font-size:10px;color:rgba(255,255,255,0.6);">Code Agent</span><span style="font-size:10px;color:#43D9AD;">● Running</span></div>
-                <div style="display:flex;justify-content:space-between;"><span style="font-size:10px;color:rgba(255,255,255,0.6);">Data Agent</span><span style="font-size:10px;color:#FFBD2E;">◐ Waiting</span></div>
-              </div>
-            </div>
-            <div style="flex:1;background:rgba(255,255,255,0.03);border-radius:8px;padding:10px;position:relative;overflow:hidden;">
-              <div style="font-size:9px;color:rgba(255,255,255,0.3);margin-bottom:6px;text-transform:uppercase;letter-spacing:1px;">Нейросеть активна</div>
-              <div style="display:flex;gap:4px;flex-wrap:wrap;">
-                <div style="width:8px;height:8px;border-radius:1px;background:rgba(108,99,255,0.6);"></div>
-                <div style="width:8px;height:8px;border-radius:1px;background:rgba(255,101,132,0.8);"></div>
-                <div style="width:8px;height:8px;border-radius:1px;background:rgba(108,99,255,0.4);"></div>
-                <div style="width:8px;height:8px;border-radius:1px;background:rgba(67,217,173,0.7);"></div>
-                <div style="width:8px;height:8px;border-radius:1px;background:rgba(108,99,255,0.9);"></div>
-                <div style="width:8px;height:8px;border-radius:1px;background:rgba(255,101,132,0.5);"></div>
-                <div style="width:8px;height:8px;border-radius:1px;background:rgba(67,217,173,0.3);"></div>
-                <div style="width:8px;height:8px;border-radius:1px;background:rgba(108,99,255,0.7);"></div>
-              </div>
-              <div style="position:absolute;bottom:10px;right:10px;font-size:10px;color:rgba(108,99,255,0.8);font-weight:700;">∞ Tokens</div>
-            </div>
-          </div>
-        </div>
-        <div class="portfolio-open-btn">↗</div>
-        <div class="portfolio-info">
-          <div class="portfolio-tags">
-            <span class="portfolio-tag">AI Платформа</span>
-            <span class="portfolio-tag">SaaS</span>
-          </div>
-          <h3 class="portfolio-title">NeuroHub — Платформа AI-агентов</h3>
-          <p class="portfolio-desc">SaaS-платформа для запуска и мониторинга AI-агентов. Управляй несколькими агентами из одного дашборда.</p>
-          <div class="portfolio-link">Открыть демо →</div>
-        </div>
-      </div>
-
-    </div>
-  </div>
+<section id="cabins">
+<div class="section-header">
+<span class="section-label">РАЗМЕЩЕНИЕ</span>
+<h2 class="section-title">Наши домики</h2>
+<p class="section-desc">Выберите идеальный вариант для вашего отдыха</p>
+</div>
+<div class="cabins-grid">
+<div class="cabin-card">
+<div class="cabin-image"><img src="https://images.unsplash.com/photo-1449844908441-8829872d2607?w=800&q=80" alt="Лесной домик"><span class="cabin-badge">Популярный</span></div>
+<div class="cabin-content">
+<h3 class="cabin-name">Лесной домик</h3>
+<p class="cabin-desc">Уютный домик в окружении вековых сосен. Идеально для романтического отдыха.</p>
+<div class="cabin-features">
+<span class="cabin-feature"><svg viewBox="0 0 24 24"><path d="M7 13l3 3 7-7"/></svg>2 гостя</span>
+<span class="cabin-feature"><svg viewBox="0 0 24 24"><path d="M7 13l3 3 7-7"/></svg>King кровать</span>
+<span class="cabin-feature"><svg viewBox="0 0 24 24"><path d="M7 13l3 3 7-7"/></svg>Терраса</span>
+</div>
+<div class="cabin-footer"><div class="cabin-price">8 500 ₽ <span>/ ночь</span></div><button class="btn-cabin" onclick="openBookingModal('Лесной домик')">Забронировать</button></div>
+</div>
+</div>
+<div class="cabin-card">
+<div class="cabin-image"><img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=800&q=80" alt="Семейный коттедж"></div>
+<div class="cabin-content">
+<h3 class="cabin-name">Семейный коттедж</h3>
+<p class="cabin-desc">Просторный коттедж для всей семьи с панорамным видом на озеро.</p>
+<div class="cabin-features">
+<span class="cabin-feature"><svg viewBox="0 0 24 24"><path d="M7 13l3 3 7-7"/></svg>6 гостей</span>
+<span class="cabin-feature"><svg viewBox="0 0 24 24"><path d="M7 13l3 3 7-7"/></svg>3 спальни</span>
+<span class="cabin-feature"><svg viewBox="0 0 24 24"><path d="M7 13l3 3 7-7"/></svg>Кухня</span>
+</div>
+<div class="cabin-footer"><div class="cabin-price">15 000 ₽ <span>/ ночь</span></div><button class="btn-cabin" onclick="openBookingModal('Семейный коттедж')">Забронировать</button></div>
+</div>
+</div>
+<div class="cabin-card">
+<div class="cabin-image"><img src="https://images.unsplash.com/photo-1542718610-a1d656d1884c?w=800&q=80" alt="Люкс у воды"><span class="cabin-badge">VIP</span></div>
+<div class="cabin-content">
+<h3 class="cabin-name">Люкс у воды</h3>
+<p class="cabin-desc">Премиальный домик на первой линии с собственной баней и джакузи.</p>
+<div class="cabin-features">
+<span class="cabin-feature"><svg viewBox="0 0 24 24"><path d="M7 13l3 3 7-7"/></svg>4 гостя</span>
+<span class="cabin-feature"><svg viewBox="0 0 24 24"><path d="M7 13l3 3 7-7"/></svg>Баня</span>
+<span class="cabin-feature"><svg viewBox="0 0 24 24"><path d="M7 13l3 3 7-7"/></svg>Джакузи</span>
+</div>
+<div class="cabin-footer"><div class="cabin-price">22 000 ₽ <span>/ ночь</span></div><button class="btn-cabin" onclick="openBookingModal('Люкс у воды')">Забронировать</button></div>
+</div>
+</div>
+</div>
 </section>
 
-<!-- =============================================
-     PROCESS
-     ============================================= -->
-<section id="process" class="section">
-  <div style="max-width:1200px;margin:0 auto;padding:120px 24px;">
-    <div class="section-header reveal">
-      <span class="section-label">Процесс</span>
-      <h2 class="section-title">Как проходит<br>наша работа</h2>
-      <p class="section-desc">Чёткий и прозрачный процесс — вы всегда знаете, что происходит</p>
-    </div>
-
-    <div class="process-timeline">
-      <div class="process-step">
-        <div class="process-num">01</div>
-        <div class="process-content">
-          <h3 class="process-title">Анализ задачи</h3>
-          <p class="process-desc">Детально разбираем вашу задачу: что нужно автоматизировать, какие данные есть, какой ожидаемый результат. Определяем самый эффективный стек технологий.</p>
-        </div>
-      </div>
-      <div class="process-step">
-        <div class="process-num">02</div>
-        <div class="process-content">
-          <h3 class="process-title">Прототипирование</h3>
-          <p class="process-desc">За 24–48 часов делаем работающий прототип. Вы видите первые результаты ещё до начала полноценной разработки — это экономит ваше время и деньги.</p>
-        </div>
-      </div>
-      <div class="process-step">
-        <div class="process-num">03</div>
-        <div class="process-content">
-          <h3 class="process-title">Разработка</h3>
-          <p class="process-desc">Пишем чистый, масштабируемый код. Обучаем модели, настраиваем агентов, интегрируем API. Регулярные апдейты и показ промежуточных результатов.</p>
-        </div>
-      </div>
-      <div class="process-step">
-        <div class="process-num">04</div>
-        <div class="process-content">
-          <h3 class="process-title">Тестирование</h3>
-          <p class="process-desc">Комплексное тестирование всех сценариев использования. Нагрузочные тесты, edge-case проверки, валидация точности AI-компонентов.</p>
-        </div>
-      </div>
-      <div class="process-step">
-        <div class="process-num">05</div>
-        <div class="process-content">
-          <h3 class="process-title">Деплой & Поддержка</h3>
-          <p class="process-desc">Деплоим на ваш сервер или облако, настраиваем мониторинг. Сопровождение после запуска: правки, оптимизация, масштабирование под рост нагрузки.</p>
-        </div>
-      </div>
-    </div>
-  </div>
+<section id="services">
+<div class="section-header">
+<span class="section-label">УСЛУГИ</span>
+<h2 class="section-title">Дополнительные услуги</h2>
+<p class="section-desc">Сделайте ваш отдых ещё более комфортным</p>
+</div>
+<div class="services-grid">
+<div class="service-card"><div class="service-icon">🔥</div><h3 class="service-title">Мангальные зоны</h3><p class="service-desc">Оборудованные места для приготовления блюд на огне. Угли и розжиг предоставляются.</p></div>
+<div class="service-card"><div class="service-icon">🚣</div><h3 class="service-title">Катамараны</h3><p class="service-desc">Прокат катамаранов для прогулок по озеру. Спасательные жилеты входят в комплект.</p></div>
+<div class="service-card"><div class="service-icon">🎣</div><h3 class="service-title">Рыбалка</h3><p class="service-desc">Аренда снастей и лодок. Организуем рыболовный тур с опытным инструктором.</p></div>
+<div class="service-card"><div class="service-icon">🚴</div><h3 class="service-title">Велопрогулки</h3><p class="service-desc">Прокат велосипедов для исследования окрестностей. Разработанные маршруты разной сложности.</p></div>
+<div class="service-card"><div class="service-icon">🍖</div><h3 class="service-title">Доставка еды</h3><p class="service-desc">Заказ готовых блюд и продуктов. Завтраки, обеды и ужины с доставкой в домик.</p></div>
+<div class="service-card"><div class="service-icon">📸</div><h3 class="service-title">Фотосессии</h3><p class="service-desc">Профессиональная фотосессия на природе. Помощь в подборе локаций и позировании.</p></div>
+</div>
 </section>
 
-<!-- =============================================
-     AI DEMO
-     ============================================= -->
-<section id="ai-demo" class="section" style="background:var(--bg-2);">
-  <div style="max-width:1200px;margin:0 auto;padding:120px 24px;">
-    <div class="section-header reveal">
-      <span class="section-label">AI Демо</span>
-      <h2 class="section-title">Интерактивный AI<br>прямо здесь</h2>
-      <p class="section-desc">Посмотрите, как работают AI-интеграции, которые я создаю для клиентов</p>
-    </div>
-
-    <div class="ai-demo-wrapper reveal">
-      <div class="terminal">
-        <div class="terminal-header">
-          <div class="terminal-dots">
-            <div class="terminal-dot"></div>
-            <div class="terminal-dot"></div>
-            <div class="terminal-dot"></div>
-          </div>
-          <div class="terminal-title">evgeniy-shed-ai-demo.js — Node v20.0.0</div>
-        </div>
-        <div class="terminal-body">
-          <p class="terminal-intro">🤖 Демо AI-ответов на вопросы о моих услугах. Попробуйте готовые примеры или введите свой вопрос:</p>
-          <div class="demo-prompts">
-            <button class="demo-prompt-btn" onclick="setPrompt('Что такое fine-tuning и зачем он нужен?')">Fine-tuning</button>
-            <button class="demo-prompt-btn" onclick="setPrompt('Как быстро можно запустить AI-чатбота для моего сайта?')">AI-чатбот</button>
-            <button class="demo-prompt-btn" onclick="setPrompt('В чём разница между GPT-5.4 и Claude?')">GPT vs Claude</button>
-            <button class="demo-prompt-btn" onclick="setPrompt('Сколько стоит разработать AI-агента для автоматизации?')">Стоимость</button>
-            <button class="demo-prompt-btn" onclick="setPrompt('Как AI может помочь моему бизнесу сэкономить деньги?')">Экономия</button>
-          </div>
-          <div class="demo-input-row">
-            <input class="demo-input" id="demo-input" type="text" placeholder="Задайте вопрос об AI-разработке..." onkeydown="if(event.key==='Enter')runDemo()">
-            <button class="demo-run-btn" id="demo-btn" onclick="runDemo()">▶ Запустить</button>
-          </div>
-          <div class="demo-output" id="demo-output">
-            <span style="color:rgba(160,255,160,0.4);">Введите вопрос и нажмите "Запустить" чтобы увидеть AI-ответ...</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+<section id="booking">
+<div class="section-header">
+<span class="section-label">БРОНИРОВАНИЕ</span>
+<h2 class="section-title">Проверить доступность</h2>
+<p class="section-desc">Узнайте о свободных датах и забронируйте домик онлайн</p>
+</div>
+<div class="booking-container">
+<form class="booking-form" id="bookingForm">
+<div class="form-group"><label class="form-label">Дата заезда</label><input type="date" class="form-input" id="checkIn" required></div>
+<div class="form-group"><label class="form-label">Дата выезда</label><input type="date" class="form-input" id="checkOut" required></div>
+<div class="form-group"><label class="form-label">Гости</label>
+<select class="form-select" id="guests">
+<option value="1">1 гость</option><option value="2" selected>2 гостя</option><option value="3">3 гостя</option>
+<option value="4">4 гостя</option><option value="5">5 гостей</option><option value="6+">6+ гостей</option>
+</select></div>
+<div class="form-group"><label class="form-label">Тип домика</label>
+<select class="form-select" id="cabinType">
+<option value="">Любой</option><option value="forest">Лесной домик</option><option value="family">Семейный коттедж</option><option value="luxury">Люкс у воды</option>
+</select></div>
+<button type="submit" class="btn-check">Проверить наличие</button>
+</form>
+<div class="availability-result" id="availabilityResult">
+<div class="availability-icon">✅</div>
+<h3 class="availability-title">Есть свободные домики!</h3>
+<p class="availability-text">На выбранные даты доступны следующие варианты:</p>
+<div class="available-cabins">
+<div class="cabin-option" data-cabin="forest"><div class="cabin-option-name">Лесной домик</div><div class="cabin-option-price">8 500 ₽/ночь</div></div>
+<div class="cabin-option" data-cabin="family"><div class="cabin-option-name">Семейный коттедж</div><div class="cabin-option-price">15 000 ₽/ночь</div></div>
+<div class="cabin-option" data-cabin="luxury"><div class="cabin-option-name">Люкс у воды</div><div class="cabin-option-price">22 000 ₽/ночь</div></div>
+</div>
+<button class="btn-check" onclick="openBookingModal()">Забронировать</button>
+</div>
+</div>
 </section>
 
-<!-- =============================================
-     COUNTERS
-     ============================================= -->
-<section id="counters" class="section">
-  <div style="max-width:1200px;margin:0 auto;padding:100px 24px;">
-    <div class="counters-grid">
-      <div class="counter-card reveal">
-        <span class="counter-icon">🚀</span>
-        <div class="counter-num" data-target="50" data-suffix="+">0</div>
-        <div class="counter-label">Проектов завершено</div>
-      </div>
-      <div class="counter-card reveal reveal-delay-1">
-        <span class="counter-icon">🤖</span>
-        <div class="counter-num" data-target="12" data-suffix="">0</div>
-        <div class="counter-label">AI моделей интегрировано</div>
-      </div>
-      <div class="counter-card reveal reveal-delay-2">
-        <span class="counter-icon">⚡</span>
-        <div class="counter-num" data-target="24" data-suffix="ч">0</div>
-        <div class="counter-label">Среднее время до прототипа</div>
-      </div>
-      <div class="counter-card reveal reveal-delay-3">
-        <span class="counter-icon">💰</span>
-        <div class="counter-num" data-target="3" data-suffix="х">0</div>
-        <div class="counter-label">Средний ROI клиентов</div>
-      </div>
-    </div>
-  </div>
+<section id="gallery">
+<div class="section-header">
+<span class="section-label">ГАЛЕРЕЯ</span>
+<h2 class="section-title">Фотографии</h2>
+<p class="section-desc">Посмотрите, как выглядит наш глэмпинг</p>
+</div>
+<div class="gallery-grid">
+<div class="gallery-item"><img src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?w=1200&q=80" alt="Природа"><div class="gallery-overlay"><span class="gallery-icon">🔍</span></div></div>
+<div class="gallery-item"><img src="https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?w=600&q=80" alt="Домик"><div class="gallery-overlay"><span class="gallery-icon">🔍</span></div></div>
+<div class="gallery-item"><img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=600&q=80" alt="Озеро"><div class="gallery-overlay"><span class="gallery-icon">🔍</span></div></div>
+<div class="gallery-item"><img src="https://images.unsplash.com/photo-1533240332313-0db49b459ad6?w=600&q=80" alt="Интерьер"><div class="gallery-overlay"><span class="gallery-icon">🔍</span></div></div>
+<div class="gallery-item"><img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=600&q=80" alt="Кемпинг"><div class="gallery-overlay"><span class="gallery-icon">🔍</span></div></div>
+<div class="gallery-item"><img src="https://images.unsplash.com/photo-1506452305024-959512a8883f?w=1200&q=80" alt="Закат"><div class="gallery-overlay"><span class="gallery-icon">🔍</span></div></div>
+</div>
 </section>
 
-<!-- =============================================
-     TESTIMONIALS
-     ============================================= -->
-<section id="testimonials" class="section" style="background:var(--bg);">
-  <div style="max-width:1200px;margin:0 auto;padding:120px 24px;">
-    <div class="section-header reveal">
-      <span class="section-label">Отзывы</span>
-      <h2 class="section-title">Что говорят<br>клиенты</h2>
-      <p class="section-desc">Реальные результаты реальных людей</p>
-    </div>
-
-    <div class="testimonials-track">
-      <div class="testimonial-card reveal">
-        <span class="testimonial-quote">"</span>
-        <div class="testimonial-stars">★★★★★</div>
-        <p class="testimonial-text">Евгений интегрировал AI-чатбота в нашу CRM за 3 дня. Конверсия лидов выросла на 34%. Профессионализм на высшем уровне, всегда на связи и чётко выполняет задачи.</p>
-        <div class="testimonial-author">
-          <div class="testimonial-avatar">АК</div>
-          <div>
-            <div class="testimonial-name">Алексей Козлов</div>
-            <div class="testimonial-role">CEO, TechGroup</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="testimonial-card reveal reveal-delay-1">
-        <span class="testimonial-quote">"</span>
-        <div class="testimonial-stars">★★★★★</div>
-        <p class="testimonial-text">Заказывали fine-tuning модели для распознавания документов. Точность поднялась с 72% до 96%. Евгений полностью погрузился в задачу и сделал всё на отлично.</p>
-        <div class="testimonial-author">
-          <div class="testimonial-avatar" style="background:linear-gradient(135deg,var(--accent-3),var(--accent));">МВ</div>
-          <div>
-            <div class="testimonial-name">Марина Волкова</div>
-            <div class="testimonial-role">CTO, DocFlow</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="testimonial-card reveal reveal-delay-2">
-        <span class="testimonial-quote">"</span>
-        <div class="testimonial-stars">★★★★★</div>
-        <p class="testimonial-text">Построили систему AI-агентов для обработки заявок. Сократили время ответа с 8 часов до 4 минут. Рекомендую Евгения всем, кто хочет реально автоматизировать бизнес.</p>
-        <div class="testimonial-author">
-          <div class="testimonial-avatar" style="background:linear-gradient(135deg,var(--accent-2),#FF8C00);">ДМ</div>
-          <div>
-            <div class="testimonial-name">Дмитрий Морозов</div>
-            <div class="testimonial-role">Основатель, AutoBiz</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+<section id="contacts">
+<div class="section-header">
+<span class="section-label">КОНТАКТЫ</span>
+<h2 class="section-title">Как нас найти</h2>
+<p class="section-desc">Свяжитесь с нами любым удобным способом</p>
+</div>
+<div class="contacts-grid">
+<div class="contact-info">
+<div class="contact-item"><div class="contact-icon">📍</div><div class="contact-text"><div class="contact-label">Адрес</div><div class="contact-value">г. Миасс, пос. Тургояк, ул. Озёрная, 1</div></div></div>
+<div class="contact-item"><div class="contact-icon">📞</div><div class="contact-text"><div class="contact-label">Телефон</div><div class="contact-value">+7 (3513) 00-00-00</div></div></div>
+<div class="contact-item"><div class="contact-icon">✉️</div><div class="contact-text"><div class="contact-label">Email</div><div class="contact-value">info@turgoyak-lodge.ru</div></div></div>
+<div class="contact-item"><div class="contact-icon">⏰</div><div class="contact-text"><div class="contact-label">Режим работы</div><div class="contact-value">Круглосуточно, без выходных</div></div></div>
+<div class="social-links">
+<a href="#" class="social-link">VK</a><a href="#" class="social-link">TG</a><a href="#" class="social-link">WA</a>
+</div>
+</div>
+<div class="contact-map"><iframe src="https://yandex.ru/map-widget/v2/?ll=60.113056%2C55.183056&z=12" allowfullscreen="true"></iframe></div>
+</div>
 </section>
 
-<!-- =============================================
-     CTA
-     ============================================= -->
-<section id="cta" class="section">
-  <div style="max-width:1200px;margin:0 auto;padding:120px 24px;">
-    <div class="cta-box reveal">
-      <h2 class="cta-title">Готовы запустить<br>AI в вашем бизнесе?</h2>
-      <p class="cta-desc">Напишите мне в Telegram — обсудим вашу задачу и предложим решение уже сегодня. Первая консультация бесплатно.</p>
-      <div class="cta-actions">
-        <a class="btn-tg" href="https://t.me/shedevralme" target="_blank">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.941z"/></svg>
-          Написать в Telegram
-        </a>
-        <button class="btn-secondary" onclick="openModal()">
-          <span>📋</span>
-          <span>Оставить заявку</span>
-        </button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- =============================================
-     FOOTER
-     ============================================= -->
 <footer>
-  <div class="footer-inner">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <span class="nav-logo">Евгений Шед</span>
-        <p>AI-разработчик · Интеграция LLM · Fine-tuning · AI-агенты · Деплой AI-решений</p>
-      </div>
-      <div class="footer-links">
-        <h4>Навигация</h4>
-        <ul>
-          <li><a href="#about">Обо мне</a></li>
-          <li><a href="#services">Услуги</a></li>
-          <li><a href="#portfolio">Портфолио</a></li>
-          <li><a href="#process">Процесс</a></li>
-          <li><a href="#ai-demo">AI Демо</a></li>
-        </ul>
-      </div>
-      <div class="footer-links">
-        <h4>Контакты</h4>
-        <ul>
-          <li><a href="https://t.me/shedevralme" target="_blank">Telegram: @shedevralme</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4 class="footer-links" style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--text-3);margin-bottom:16px;">Соцсети</h4>
-        <div class="footer-social">
-          <a class="social-btn" href="https://t.me/shedevralme" target="_blank" title="Telegram">✈</a>
-          <a class="social-btn" href="#" title="GitHub">⌨</a>
-          <a class="social-btn" href="#" title="LinkedIn">💼</a>
-        </div>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span class="footer-copy">© 2025 Евгений Шед. Сделано с <span class="footer-heart">♥</span> и AI</span>
-      <span class="footer-copy">AI-разработчик · Москва, Россия</span>
-    </div>
-  </div>
+<div class="footer-content">
+<div class="footer-brand"><span class="footer-logo">🏔️ Тургояк Lodge</span><p class="footer-desc">Ваш идеальный отдых у озера Тургояк. Комфортные домики в окружении природы.</p></div>
+<div><h4 class="footer-title">Навигация</h4><ul class="footer-links"><li><a href="#about" class="footer-link">О нас</a></li><li><a href="#cabins" class="footer-link">Домики</a></li><li><a href="#services" class="footer-link">Услуги</a></li><li><a href="#gallery" class="footer-link">Галерея</a></li></ul></div>
+<div><h4 class="footer-title">Услуги</h4><ul class="footer-links"><li><a href="#" class="footer-link">Мангальные зоны</a></li><li><a href="#" class="footer-link">Катамараны</a></li><li><a href="#" class="footer-link">Рыбалка</a></li><li><a href="#" class="footer-link">Велопрогулки</a></li></ul></div>
+<div><h4 class="footer-title">Контакты</h4><ul class="footer-links"><li><a href="tel:+73513000000" class="footer-link">+7 (3513) 00-00-00</a></li><li><a href="mailto:info@turgoyak-lodge.ru" class="footer-link">info@turgoyak-lodge.ru</a></li><li>г. Миасс, пос. Тургояк</li></ul></div>
+</div>
+<div class="footer-bottom">
+<p class="footer-copyright">© 2025 Тургояк Lodge. Все права защищены.</p>
+<div class="footer-legal"><a href="#">Политика конфиденциальности</a><a href="#">Договор оферты</a></div>
+</div>
 </footer>
 
-<!-- =============================================
-     CONTACT MODAL
-     ============================================= -->
-<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
-  <div class="modal">
-    <button class="modal-close" onclick="closeModal()">×</button>
-    <h2 class="modal-title">Обсудить проект</h2>
-    <p class="modal-sub">Заполните форму и я свяжусь с вами в течение часа</p>
-    <div id="form-wrapper">
-      <div class="form-grid">
-        <div class="form-group">
-          <label class="form-label">Ваше имя *</label>
-          <input class="form-input" id="f-name" type="text" placeholder="Александр">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Контакт (TG/email) *</label>
-          <input class="form-input" id="f-contact" type="text" placeholder="@username">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Компания</label>
-          <input class="form-input" id="f-company" type="text" placeholder="ООО Пример">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Бюджет</label>
-          <input class="form-input" id="f-budget" type="text" placeholder="от ₽50 000">
-        </div>
-        <div class="form-group full">
-          <label class="form-label">Опишите задачу *</label>
-          <textarea class="form-textarea" id="f-task" placeholder="Что нужно сделать? Например: интегрировать AI-чатбота в сайт, обучить модель на наших данных..."></textarea>
-        </div>
-      </div>
-      <button class="btn-primary form-submit" onclick="submitForm()">
-        <span>🚀</span>
-        <span>Отправить заявку</span>
-      </button>
-    </div>
-    <div class="form-success" id="form-success">
-      <div class="form-success-icon">🎉</div>
-      <h3>Заявка отправлена!</h3>
-      <p>Свяжусь с вами в течение часа. <br>Можете написать сразу: <a href="https://t.me/shedevralme" target="_blank" style="color:var(--accent);">@shedevralme</a></p>
-    </div>
-  </div>
+<div class="modal-overlay" id="bookingModal">
+<div class="modal">
+<button class="modal-close" onclick="closeBookingModal()">×</button>
+<h2 class="modal-title">Бронирование</h2>
+<p class="modal-subtitle">Заполните форму и мы свяжемся с вами для подтверждения</p>
+<form class="modal-form" id="modalForm">
+<input type="text" class="form-input" placeholder="Ваше имя" required>
+<input type="tel" class="form-input" placeholder="Телефон" required>
+<input type="email" class="form-input" placeholder="Email">
+<textarea class="form-input" rows="3" placeholder="Комментарий (пожелания, вопросы)"></textarea>
+<button type="submit" class="btn-submit">Отправить заявку</button>
+</form>
+</div>
 </div>
 
-<!-- =============================================
-     DEMO WINDOWS
-     ============================================= -->
-<div class="modal-overlay" id="demo-overlay" onclick="closeDemoOverlay(event)" style="z-index:3000;">
-  <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-xl);width:100%;max-width:1100px;height:80vh;display:flex;flex-direction:column;overflow:hidden;animation:modalIn 0.35s ease;">
-    <div style="padding:16px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:16px;">
-      <div style="display:flex;gap:8px;">
-        <div style="width:12px;height:12px;border-radius:50%;background:#FF5F57;cursor:pointer;" onclick="closeDemoOverlay()"></div>
-        <div style="width:12px;height:12px;border-radius:50%;background:#FFBD2E;"></div>
-        <div style="width:12px;height:12px;border-radius:50%;background:#28CA41;"></div>
-      </div>
-      <div style="flex:1;background:var(--bg-3);border-radius:6px;padding:6px 14px;font-size:12px;color:var(--text-2);font-family:monospace;" id="demo-url-bar">https://demo.evgeniy-shed.ru</div>
-      <button onclick="closeDemoOverlay()" style="background:none;border:none;color:var(--text-2);font-size:22px;cursor:pointer;padding:0 4px;">×</button>
-    </div>
-    <iframe id="demo-iframe" style="flex:1;border:none;width:100%;" src="about:blank"></iframe>
-  </div>
-</div>
-
-<!-- =============================================
-     JAVASCRIPT
-     ============================================= -->
 <script>
-/* =============================================
-   THEME
-   ============================================= */
-const themeBtn = document.getElementById('theme-btn');
-let theme = localStorage.getItem('theme') || 'dark';
-document.documentElement.setAttribute('data-theme', theme);
-themeBtn.textContent = theme === 'dark' ? '☀️' : '🌙';
-
-themeBtn.addEventListener('click', () => {
-  theme = theme === 'dark' ? 'light' : 'dark';
-  document.documentElement.setAttribute('data-theme', theme);
-  localStorage.setItem('theme', theme);
-  themeBtn.textContent = theme === 'dark' ? '☀️' : '🌙';
-});
-
-/* =============================================
-   CURSOR
-   ============================================= */
-const cursor = document.getElementById('cursor');
-const cursorDot = document.getElementById('cursor-dot');
-let mouseX = 0, mouseY = 0, curX = 0, curY = 0;
-
-document.addEventListener('mousemove', e => {
-  mouseX = e.clientX;
-  mouseY = e.clientY;
-  cursorDot.style.left = mouseX - 3 + 'px';
-  cursorDot.style.top = mouseY - 3 + 'px';
-});
-
-function animateCursor() {
-  curX += (mouseX - curX) * 0.12;
-  curY += (mouseY - curY) * 0.12;
-  cursor.style.left = curX - 10 + 'px';
-  cursor.style.top = curY - 10 + 'px';
-  requestAnimationFrame(animateCursor);
-}
-animateCursor();
-
-document.querySelectorAll('a, button, .portfolio-card, .stack-card, .service-card, .filter-btn, .nav-link').forEach(el => {
-  el.addEventListener('mouseenter', () => cursor.classList.add('hovered'));
-  el.addEventListener('mouseleave', () => cursor.classList.remove('hovered'));
-});
-
-/* =============================================
-   BACKGROUND CANVAS
-   ============================================= */
-const canvas = document.getElementById('bg-canvas');
-const ctx = canvas.getContext('2d');
-let particles = [];
-let W, H;
-
-function resize() {
-  W = canvas.width = window.innerWidth;
-  H = canvas.height = window.innerHeight;
-}
-resize();
-window.addEventListener('resize', resize);
-
-class Particle {
-  constructor() {
-    this.reset();
-  }
-  reset() {
-    this.x = Math.random() * W;
-    this.y = Math.random() * H;
-    this.size = Math.random() * 1.5 + 0.5;
-    this.speedX = (Math.random() - 0.5) * 0.3;
-    this.speedY = (Math.random() - 0.5) * 0.3;
-    this.opacity = Math.random() * 0.4 + 0.1;
-    this.hue = Math.random() > 0.5 ? 250 : 340;
-  }
-  update() {
-    this.x += this.speedX;
-    this.y += this.speedY;
-    if (this.x < 0 || this.x > W || this.y < 0 || this.y > H) this.reset();
-  }
-  draw() {
-    ctx.beginPath();
-    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-    ctx.fillStyle = `hsla(${this.hue}, 80%, 70%, ${this.opacity})`;
-    ctx.fill();
-  }
-}
-
-for (let i = 0; i < 80; i++) particles.push(new Particle());
-
-function drawConnections() {
-  for (let i = 0; i < particles.length; i++) {
-    for (let j = i + 1; j < particles.length; j++) {
-      const dx = particles[i].x - particles[j].x;
-      const dy = particles[i].y - particles[j].y;
-      const dist = Math.sqrt(dx * dx + dy * dy);
-      if (dist < 120) {
-        ctx.beginPath();
-        ctx.strokeStyle = `rgba(108, 99, 255, ${0.06 * (1 - dist / 120)})`;
-        ctx.lineWidth = 1;
-        ctx.moveTo(particles[i].x, particles[i].y);
-        ctx.lineTo(particles[j].x, particles[j].y);
-        ctx.stroke();
-      }
-    }
-  }
-}
-
-function animateParticles() {
-  ctx.clearRect(0, 0, W, H);
-  particles.forEach(p => { p.update(); p.draw(); });
-  drawConnections();
-  requestAnimationFrame(animateParticles);
-}
-animateParticles();
-
-/* =============================================
-   SCROLL EVENTS
-   ============================================= */
-const nav = document.getElementById('nav');
-const scrollTopBtn = document.getElementById('scroll-top');
-const progressBar = document.getElementById('progress-bar');
-
-window.addEventListener('scroll', () => {
-  const scrollY = window.scrollY;
-  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-  const progress = (scrollY / maxScroll) * 100;
-
-  progressBar.style.width = progress + '%';
-  nav.classList.toggle('scrolled', scrollY > 60);
-  scrollTopBtn.classList.toggle('visible', scrollY > 400);
-
-  // Reveal elements
-  document.querySelectorAll('.reveal').forEach(el => {
-    const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight - 80) el.classList.add('visible');
-  });
-
-  // Process steps
-  document.querySelectorAll('.process-step').forEach((el, i) => {
-    const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight - 60) {
-      setTimeout(() => el.classList.add('visible'), i * 120);
-    }
-  });
-
-  // Skill bars
-  document.querySelectorAll('.skill-bar-fill').forEach(bar => {
-    const rect = bar.getBoundingClientRect();
-    if (rect.top < window.innerHeight - 40 && !bar.classList.contains('animated')) {
-      bar.classList.add('animated');
-      bar.style.width = bar.dataset.pct + '%';
-    }
-  });
-
-  // Hero stats
-  document.querySelectorAll('.hero-stat-num').forEach(el => {
-    if (!el.classList.contains('counted')) {
-      const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight) {
-        el.classList.add('counted');
-        animateCounter(el, parseInt(el.dataset.target));
-      }
-    }
-  });
-
-  // Counter section
-  document.querySelectorAll('.counter-num').forEach(el => {
-    if (!el.classList.contains('counted')) {
-      const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight) {
-        el.classList.add('counted');
-        animateCounter(el, parseInt(el.dataset.target), el.dataset.suffix || '');
-      }
-    }
-  });
-
-  // Nav active links
-  const sections = ['hero','about','services','portfolio','process','ai-demo'];
-  sections.forEach(id => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    const link = document.querySelector(`.nav-link[href="#${id}"]`);
-    if (link) link.classList.toggle('active', rect.top <= 100 && rect.bottom > 100);
-  });
-});
-
-// Trigger on load
-window.dispatchEvent(new Event('scroll'));
-
-/* =============================================
-   COUNTER ANIMATION
-   ============================================= */
-function animateCounter(el, target, suffix = '') {
-  let start = 0;
-  const duration = 2000;
-  const startTime = performance.now();
-  function update(now) {
-    const elapsed = now - startTime;
-    const progress = Math.min(elapsed / duration, 1);
-    const ease = 1 - Math.pow(1 - progress, 3);
-    start = Math.round(ease * target);
-    el.textContent = start + suffix;
-    if (progress < 1) requestAnimationFrame(update);
-  }
-  requestAnimationFrame(update);
-}
-
-/* =============================================
-   PORTFOLIO FILTER
-   ============================================= */
-document.querySelectorAll('.filter-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    const filter = btn.dataset.filter;
-    document.querySelectorAll('.portfolio-card').forEach(card => {
-      const cat = card.dataset.category || '';
-      const show = filter === 'all' || cat.includes(filter);
-      card.style.opacity = show ? '1' : '0.3';
-      card.style.pointerEvents = show ? 'all' : 'none';
-      card.style.transform = show ? '' : 'scale(0.96)';
-    });
-  });
-});
-
-/* =============================================
-   MODAL
-   ============================================= */
-function openModal() {
-  document.getElementById('modal-overlay').classList.add('active');
-  document.body.style.overflow = 'hidden';
-}
-function closeModal(e) {
-  if (!e || e.target === document.getElementById('modal-overlay')) {
-    document.getElementById('modal-overlay').classList.remove('active');
-    document.body.style.overflow = '';
-  }
-}
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
-
-async function submitForm() {
-  // Данные вашего бота
-  const token = "8643322561:AAHO4kY1inROrW53G-XH-EY6WeMZrFDzHPE";
-  const chatId = "7253474124";
-  
-  // Сбор данных из полей
-  const name = document.getElementById('f-name').value.trim();
-  const contact = document.getElementById('f-contact').value.trim();
-  const company = document.getElementById('f-company').value.trim();
-  const budget = document.getElementById('f-budget').value.trim();
-  const task = document.getElementById('f-task').value.trim();
-
-  // Валидация обязательных полей
-  if (!name || !contact || !task) {
-    showToast('Заполните обязательные поля!', 'error', '⚠️');
-    return;
-  }
-
-  // Кнопка и индикация загрузки
-  const submitBtn = document.querySelector('.form-submit');
-  const originalContent = submitBtn.innerHTML;
-  submitBtn.disabled = true;
-  submitBtn.innerHTML = "<span>⏳</span><span>Отправка...</span>";
-
-  // Формирование текста сообщения
-  const message = `
-<b>🚀 Новая заявка с сайта!</b>
-<b>👤 Имя:</b> ${name}
-<b>📱 Контакт:</b> ${contact}
-<b>🏢 Компания:</b> ${company || 'Не указана'}
-<b>💰 Бюджет:</b> ${budget || 'Не указан'}
-<b>📝 Задача:</b> ${task}
-  `;
-
-  try {
-    const response = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        chat_id: chatId,
-        text: message,
-        parse_mode: 'HTML'
-      })
-    });
-
-    if (response.ok) {
-      // Успех: скрываем форму, показываем блок успеха
-      document.getElementById('form-wrapper').style.display = 'none';
-      document.getElementById('form-success').style.display = 'block';
-      showToast('Заявка успешно отправлена!', 'success', '🎉');
-    } else {
-      throw new Error('Ошибка API');
-    }
-  } catch (error) {
-    console.error("Ошибка отправки:", error);
-    showToast('Ошибка при отправке. Попробуйте еще раз.', 'error', '❌');
-  } finally {
-    // Возвращаем кнопку в исходное состояние
-    submitBtn.disabled = false;
-    submitBtn.innerHTML = originalContent;
-  }
-}
-/* =============================================
-   TOAST
-   ============================================= */
-function showToast(message, type = 'success', icon = '✅') {
-  const container = document.getElementById('toast-container');
-  const toast = document.createElement('div');
-  toast.className = `toast ${type}`;
-  toast.innerHTML = `<span>${icon}</span><span>${message}</span>`;
-  container.appendChild(toast);
-  setTimeout(() => {
-    toast.style.opacity = '0';
-    toast.style.transform = 'translateX(24px)';
-    toast.style.transition = 'all 0.4s ease';
-    setTimeout(() => toast.remove(), 400);
-  }, 3500);
-}
-
-/* =============================================
-   DEMO PORTFOLIO OPENER
-   ============================================= */
-const demoPages = {
-  crm: generateCRM(),
-  realestate: generateRealEstate(),
-  electro: generateElectro(),
-  aiplatform: generateAIPlatform()
-};
-
-function openDemo(type) {
-  const overlay = document.getElementById('demo-overlay');
-  const iframe = document.getElementById('demo-iframe');
-  const urlBar = document.getElementById('demo-url-bar');
-  const urls = {
-    crm: 'https://neurocrm.demo.evgeniy-shed.ru',
-    realestate: 'https://primeestate.demo.evgeniy-shed.ru',
-    electro: 'https://voltmart.demo.evgeniy-shed.ru',
-    aiplatform: 'https://neurohub.demo.evgeniy-shed.ru'
-  };
-  urlBar.textContent = urls[type] || 'https://demo.evgeniy-shed.ru';
-  const doc = iframe.contentDocument || iframe.contentWindow.document;
-  doc.open();
-  doc.write(demoPages[type] || '<h1>Demo</h1>');
-  doc.close();
-  overlay.classList.add('active');
-  document.body.style.overflow = 'hidden';
-}
-
-function closeDemoOverlay(e) {
-  if (!e || e.target === document.getElementById('demo-overlay')) {
-    document.getElementById('demo-overlay').classList.remove('active');
-    document.body.style.overflow = '';
-  }
-}
-
-/* =============================================
-   CRM DEMO PAGE
-   ============================================= */
-function generateCRM() {
-  return `<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NeuroCRM</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Inter',sans-serif;background:#0D0D16;color:#E0E0F0;display:flex;height:100vh;overflow:hidden}.sidebar{width:220px;background:#111120;border-right:1px solid rgba(255,255,255,0.06);padding:24px 0;display:flex;flex-direction:column;flex-shrink:0}.logo{padding:0 24px 24px;font-size:18px;font-weight:800;background:linear-gradient(135deg,#6C63FF,#FF6584);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}.nav-item{display:flex;align-items:center;gap:12px;padding:12px 24px;font-size:14px;color:rgba(255,255,255,0.5);cursor:pointer;transition:all .2s;border-left:2px solid transparent}.nav-item:hover,.nav-item.active{color:#fff;background:rgba(108,99,255,0.1);border-left-color:#6C63FF}.nav-item .icon{font-size:18px}.main{flex:1;overflow-y:auto;padding:32px}.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px}.header h1{font-size:24px;font-weight:800;letter-spacing:-1px}.header-right{display:flex;align-items:center;gap:16px}.avatar{width:40px;height:40px;background:linear-gradient(135deg,#6C63FF,#FF6584);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:32px}.card{background:#13131E;border:1px solid rgba(255,255,255,0.06);border-radius:16px;padding:24px}.card-label{font-size:12px;color:rgba(255,255,255,0.4);margin-bottom:8px;text-transform:uppercase;letter-spacing:1px}.card-val{font-size:28px;font-weight:800;letter-spacing:-1px}.card-sub{font-size:12px;margin-top:6px}.pos{color:#43D9AD}.neg{color:#FF6584}.table-wrap{background:#13131E;border:1px solid rgba(255,255,255,0.06);border-radius:16px;overflow:hidden}.table-header{padding:20px 24px;border-bottom:1px solid rgba(255,255,255,0.06);display:flex;justify-content:space-between;align-items:center}.table-title{font-size:16px;font-weight:700}.add-btn{background:linear-gradient(135deg,#6C63FF,#FF6584);border:none;border-radius:8px;padding:8px 18px;color:#fff;font-size:13px;font-weight:600;cursor:pointer}table{width:100%;border-collapse:collapse}th{text-align:left;padding:14px 24px;font-size:12px;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid rgba(255,255,255,0.04)}td{padding:16px 24px;font-size:14px;border-bottom:1px solid rgba(255,255,255,0.03)}.badge{display:inline-block;padding:4px 12px;border-radius:99px;font-size:11px;font-weight:700}.badge-hot{background:rgba(255,101,132,0.15);color:#FF6584}.badge-warm{background:rgba(255,189,46,0.15);color:#FFBD2E}.badge-cold{background:rgba(108,99,255,0.15);color:#9090FF}.badge-won{background:rgba(67,217,173,0.15);color:#43D9AD}.ai-bar{background:rgba(108,99,255,0.08);border:1px solid rgba(108,99,255,0.2);border-radius:8px;padding:12px 24px;margin-bottom:20px;display:flex;align-items:center;gap:12px;font-size:13px;color:rgba(255,255,255,0.7)}.ai-dot{width:8px;height:8px;background:#43D9AD;border-radius:50%;animation:pulse 2s infinite}@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(1.3)}}.progress-bar{height:4px;background:rgba(255,255,255,0.06);border-radius:99px;overflow:hidden;margin-top:6px}.progress-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#6C63FF,#43D9AD)}</style></head><body><div class="sidebar"><div class="logo">NeuroCRM</div><div class="nav-item active"><span class="icon">📊</span>Дашборд</div><div class="nav-item"><span class="icon">👥</span>Контакты</div><div class="nav-item"><span class="icon">💼</span>Сделки</div><div class="nav-item"><span class="icon">📋</span>Задачи</div><div class="nav-item"><span class="icon">🤖</span>AI-аналитика</div><div class="nav-item"><span class="icon">📈</span>Отчёты</div><div class="nav-item"><span class="icon">⚙️</span>Настройки</div></div><div class="main"><div class="header"><h1>Добро пожаловать, Евгений 👋</h1><div class="header-right"><div style="font-size:13px;color:rgba(255,255,255,0.4);">Апрель 2025</div><div class="avatar">ЕШ</div></div></div><div class="ai-bar"><div class="ai-dot"></div>🤖 AI-анализ: Вероятность закрытия сделки с ТехноПром — <strong style="color:#43D9AD;">87%</strong>. Рекомендую отправить КП сегодня.</div><div class="cards"><div class="card"><div class="card-label">Лиды</div><div class="card-val">247</div><div class="card-sub pos">↑ +18% этот месяц</div></div><div class="card"><div class="card-label">Выручка</div><div class="card-val">₽2.4M</div><div class="card-sub pos">↑ +24%</div></div><div class="card"><div class="card-label">Win Rate</div><div class="card-val">84%</div><div class="card-sub pos">↑ +6%</div></div><div class="card"><div class="card-label">Задач</div><div class="card-val">31</div><div class="card-sub neg">↓ -3 просрочено</div></div></div><div class="table-wrap"><div class="table-header"><div class="table-title">Активные сделки</div><button class="add-btn">+ Новая сделка</button></div><table><thead><tr><th>Клиент</th><th>Стадия</th><th>Сумма</th><th>AI-прогноз</th><th>Менеджер</th></tr></thead><tbody><tr><td><strong>ООО ТехноПром</strong></td><td><span class="badge badge-hot">🔥 Горячий</span></td><td>₽480 000</td><td><div style="color:#43D9AD;font-weight:700;">87%</div><div class="progress-bar"><div class="progress-fill" style="width:87%"></div></div></td><td>А. Иванов</td></tr><tr><td><strong>АО СтройГрупп</strong></td><td><span class="badge badge-warm">♨ Тёплый</span></td><td>₽1 200 000</td><td><div style="color:#FFBD2E;font-weight:700;">62%</div><div class="progress-bar"><div class="progress-fill" style="width:62%;background:linear-gradient(90deg,#FFBD2E,#FF6584)"></div></div></td><td>М. Волкова</td></tr><tr><td><strong>ИП Морозов</strong></td><td><span class="badge badge-won">✓ Закрыта</span></td><td>₽290 000</td><td><div style="color:#43D9AD;font-weight:700;">100%</div><div class="progress-bar"><div class="progress-fill" style="width:100%;background:#43D9AD"></div></div></td><td>Д. Смирнов</td></tr><tr><td><strong>ООО МедиаМакс</strong></td><td><span class="badge badge-cold">❄ Холодный</span></td><td>₽750 000</td><td><div style="color:#9090FF;font-weight:700;">31%</div><div class="progress-bar"><div class="progress-fill" style="width:31%;background:linear-gradient(90deg,#6C63FF,#9090FF)"></div></div></td><td>А. Иванов</td></tr><tr><td><strong>ЗАО ДатаКорп</strong></td><td><span class="badge badge-hot">🔥 Горячий</span></td><td>₽2 100 000</td><td><div style="color:#43D9AD;font-weight:700;">79%</div><div class="progress-bar"><div class="progress-fill" style="width:79%"></div></div></td><td>М. Волкова</td></tr></tbody></table></div></div></body></html>`;
-}
-
-/* =============================================
-   REAL ESTATE DEMO PAGE
-   ============================================= */
-function generateRealEstate() {
-  return `<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PrimeEstate</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"><style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Inter',sans-serif;background:#0f1923;color:#E8E0D0}header{background:rgba(15,25,35,0.95);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,215,0,0.15);padding:16px 40px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}.logo{font-size:22px;font-weight:900;letter-spacing:-1px;color:#FFD700}.nav{display:flex;gap:28px}.nav a{color:rgba(255,255,255,0.6);text-decoration:none;font-size:14px;font-weight:500;cursor:pointer}.nav a:hover{color:#FFD700}.nav a:hover{color:#FFD700}.btn-gold{background:linear-gradient(135deg,#FFD700,#FF8C00);color:#000;border:none;border-radius:8px;padding:10px 24px;font-weight:700;font-size:14px;cursor:pointer}.hero{position:relative;height:520px;background:linear-gradient(135deg,#0f1923 0%,#1a2a3a 50%,#0f1923 100%);display:flex;align-items:center;padding:0 60px;overflow:hidden}.hero-bg{position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23FFD700' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");opacity:.5}.hero-content{position:relative;z-index:1;max-width:600px}.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,215,0,0.1);border:1px solid rgba(255,215,0,0.3);border-radius:99px;padding:6px 16px;font-size:12px;font-weight:600;color:#FFD700;margin-bottom:24px}.hero h1{font-size:52px;font-weight:900;letter-spacing:-2px;line-height:1.1;margin-bottom:20px}.hero h1 span{color:#FFD700}.hero p{font-size:17px;color:rgba(255,255,255,0.6);line-height:1.7;margin-bottom:32px}.search-box{background:rgba(255,255,255,0.05);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:20px;display:flex;gap:12px;align-items:center}.search-input{flex:1;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:12px 16px;color:#fff;font-size:14px;font-family:'Inter',sans-serif;outline:none}.search-input::placeholder{color:rgba(255,255,255,0.3)}.search-btn{background:linear-gradient(135deg,#FFD700,#FF8C00);border:none;border-radius:8px;padding:12px 24px;color:#000;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}.hero-img{position:absolute;right:40px;top:50%;transform:translateY(-50%);width:420px;height:400px;background:linear-gradient(135deg,rgba(255,215,0,0.08),rgba(255,140,0,0.05));border-radius:20px;border:1px solid rgba(255,215,0,0.15);display:flex;flex-direction:column;padding:24px;gap:14px}.mini-prop{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:16px;display:flex;gap:14px;align-items:center}.prop-icon{width:52px;height:52px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}.prop-info h4{font-size:14px;font-weight:700;margin-bottom:4px}.prop-info p{font-size:12px;color:rgba(255,255,255,0.4)}.prop-price{margin-left:auto;font-weight:800;font-size:15px;color:#FFD700}.section{padding:60px 60px}.section-title{font-size:32px;font-weight:800;letter-spacing:-1px;margin-bottom:8px}.section-sub{font-size:15px;color:rgba(255,255,255,0.5);margin-bottom:36px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.prop-card{background:#13202E;border:1px solid rgba(255,255,255,0.06);border-radius:16px;overflow:hidden;transition:all .3s;cursor:pointer}.prop-card:hover{border-color:rgba(255,215,0,0.3);transform:translateY(-4px)}.prop-thumb{height:180px;display:flex;align-items:center;justify-content:center;font-size:64px;background:linear-gradient(135deg,#1a2a3a,#111820)}.prop-body{padding:20px}.prop-tag{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:#FFD700;margin-bottom:8px}.prop-title{font-size:17px;font-weight:700;margin-bottom:8px}.prop-addr{font-size:13px;color:rgba(255,255,255,0.4);margin-bottom:16px}.prop-meta{display:flex;gap:16px;margin-bottom:16px}.meta-item{font-size:12px;color:rgba(255,255,255,0.5)}.meta-item strong{color:#fff;display:block;font-size:14px}.prop-footer{display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(255,255,255,0.06);padding-top:16px}.prop-price-main{font-size:20px;font-weight:900;color:#FFD700}.ai-score{font-size:12px;font-weight:700;color:#43D9AD;background:rgba(67,217,173,0.1);padding:4px 10px;border-radius:99px}</style></head><body><header><div class="logo">🏠 PrimeEstate</div><div class="nav"><a>Купить</a><a>Снять</a><a>Новостройки</a><a>Коммерческая</a><a>О нас</a></div><button class="btn-gold">Связаться</button></header><div class="hero"><div class="hero-bg"></div><div class="hero-content"><div class="hero-badge">🤖 AI-оценка недвижимости</div><h1>Найдите <span>идеальный</span><br>объект</h1><p>Более 12 000 объектов в Москве и Подмосковье. AI-оценка стоимости с точностью 96%.</p><div class="search-box"><input class="search-input" placeholder="Район, метро, адрес..."><select style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:12px;color:#fff;font-size:13px;font-family:inherit;outline:none;"><option>Квартира</option><option>Дом</option><option>Офис</option></select><button class="search-btn">🔍 Найти</button></div></div><div class="hero-img"><div class="mini-prop"><div class="prop-icon" style="background:rgba(255,215,0,0.1);">🏢</div><div class="prop-info"><h4>ЖК "Горизонт"</h4><p>Пресня • 3к • 92м²</p></div><div class="prop-price">₽18.5М</div></div><div class="mini-prop"><div class="prop-icon" style="background:rgba(67,217,173,0.1);">🏡</div><div class="prop-info"><h4>Таунхаус "Зелень"</h4><p>Сколково • 5к • 220м²</p></div><div class="prop-price">₽42М</div></div><div class="mini-prop"><div class="prop-icon" style="background:rgba(108,99,255,0.1);">🏠</div><div class="prop-info"><h4>Апарт "Центр"</h4><p>Арбат • 2к • 58м²</p></div><div class="prop-price">₽24М</div></div><div style="background:rgba(67,217,173,0.1);border:1px solid rgba(67,217,173,0.2);border-radius:10px;padding:12px;text-align:center;font-size:12px;color:#43D9AD;font-weight:600;">🤖 AI: Лучшая цена в районе</div></div></div><div class="section"><div class="section-title">Рекомендации AI</div><div class="section-sub">Подобрано специально для вас на основе вашего профиля</div><div class="grid"><div class="prop-card"><div class="prop-thumb">🏢</div><div class="prop-body"><div class="prop-tag">Новостройка</div><div class="prop-title">ЖК "Небо Москвы"</div><div class="prop-addr">📍 Хорошёво-Мнёвники, 5 мин до м. Хорошёво</div><div class="prop-meta"><div class="meta-item"><strong>3</strong>Комнаты</div><div class="meta-item"><strong>87м²</strong>Площадь</div><div class="meta-item"><strong>14</strong>Этаж</div></div><div class="prop-footer"><div class="prop-price-main">₽22.4М</div><div class="ai-score">AI: 94%</div></div></div></div><div class="prop-card"><div class="prop-thumb">🏡</div><div class="prop-body"><div class="prop-tag">Вторичка</div><div class="prop-title">Квартира на Арбате</div><div class="prop-addr">📍 Арбат, 2 мин до м. Смоленская</div><div class="prop-meta"><div class="meta-item"><strong>2</strong>Комнаты</div><div class="meta-item"><strong>64м²</strong>Площадь</div><div class="meta-item"><strong>5</strong>Этаж</div></div><div class="prop-footer"><div class="prop-price-main">₽28.1М</div><div class="ai-score">AI: 89%</div></div></div></div><div class="prop-card"><div class="prop-thumb">🏠</div><div class="prop-body"><div class="prop-tag">Пентхаус</div><div class="prop-title">Пентхаус "Москва-Сити"</div><div class="prop-addr">📍 ММДЦ Москва-Сити, панорама</div><div class="prop-meta"><div class="meta-item"><strong>4</strong>Комнаты</div><div class="meta-item"><strong>195м²</strong>Площадь</div><div class="meta-item"><strong>67</strong>Этаж</div></div><div class="prop-footer"><div class="prop-price-main">₽145М</div><div class="ai-score">AI: 97%</div></div></div></div></div></div></body></html>`;
-}
-
-/* =============================================
-   ELECTRO SHOP DEMO PAGE
-   ============================================= */
-function generateElectro() {
-  return `<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VoltMart</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"><style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Inter',sans-serif;background:#111111;color:#EFEFEF}header{background:#141414;border-bottom:1px solid rgba(255,255,255,0.06);padding:0 40px;display:flex;align-items:center;gap:24px;height:64px;position:sticky;top:0;z-index:100}.logo{font-size:20px;font-weight:900;color:#00D4AA;letter-spacing:-0.5px;white-space:nowrap}.search-bar{flex:1;max-width:500px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.08);border-radius:8px;display:flex;align-items:center;overflow:hidden}.search-bar input{flex:1;background:none;border:none;padding:10px 16px;color:#fff;font-size:14px;font-family:inherit;outline:none}.search-bar input::placeholder{color:rgba(255,255,255,0.3)}.search-bar button{background:#00D4AA;border:none;padding:10px 20px;color:#000;font-weight:700;font-size:14px;cursor:pointer}.header-btns{display:flex;gap:12px;margin-left:auto}.icon-btn{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:10px 16px;color:#fff;font-size:14px;cursor:pointer;white-space:nowrap;transition:all .2s}.icon-btn:hover{border-color:#00D4AA;color:#00D4AA}.banner{background:linear-gradient(135deg,#00413A,#001F1C);border-bottom:1px solid rgba(0,212,170,0.15);padding:40px;display:flex;align-items:center;gap:40px}.banner-text h1{font-size:40px;font-weight:900;letter-spacing:-2px;margin-bottom:8px}.banner-text h1 span{color:#00D4AA}.banner-text p{font-size:16px;color:rgba(255,255,255,0.5);margin-bottom:24px}.banner-text .cta{background:linear-gradient(135deg,#00D4AA,#00A87D);border:none;border-radius:8px;padding:14px 32px;color:#000;font-weight:800;font-size:16px;cursor:pointer}.banner-stats{display:flex;gap:32px;margin-left:auto}.b-stat{text-align:center}.b-stat-val{font-size:28px;font-weight:800;color:#00D4AA}.b-stat-label{font-size:12px;color:rgba(255,255,255,0.4);margin-top:4px}.layout{display:flex}.sidebar{width:220px;background:#141414;border-right:1px solid rgba(255,255,255,0.05);padding:24px;flex-shrink:0;min-height:calc(100vh - 64px - 120px)}.sidebar h3{font-size:12px;text-transform:uppercase;letter-spacing:2px;color:rgba(255,255,255,0.3);margin-bottom:16px}.cat-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;font-size:14px;color:rgba(255,255,255,0.6);cursor:pointer;transition:all .2s}.cat-item:hover,.cat-item.active{background:rgba(0,212,170,0.1);color:#00D4AA}.main{flex:1;padding:32px}.main-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}.main-title{font-size:22px;font-weight:800;letter-spacing:-0.5px}.sort{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:8px 14px;color:#fff;font-family:inherit;font-size:13px;outline:none}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.prod-card{background:#1A1A1A;border:1px solid rgba(255,255,255,0.06);border-radius:14px;overflow:hidden;cursor:pointer;transition:all .3s}.prod-card:hover{border-color:rgba(0,212,170,0.3);transform:translateY(-4px)}.prod-thumb{height:160px;display:flex;align-items:center;justify-content:center;font-size:64px;background:linear-gradient(135deg,#1E1E1E,#222222)}.prod-body{padding:16px}.prod-brand{font-size:10px;color:rgba(255,255,255,0.3);text-transform:uppercase;letter-spacing:2px;margin-bottom:6px}.prod-name{font-size:15px;font-weight:700;margin-bottom:8px;line-height:1.3}.prod-meta{display:flex;gap:12px;margin-bottom:12px}.meta-tag{font-size:11px;color:rgba(255,255,255,0.4);background:rgba(255,255,255,0.05);padding:3px 8px;border-radius:4px}.prod-footer{display:flex;align-items:center;justify-content:space-between}.prod-price{font-size:20px;font-weight:900;color:#00D4AA}.add-btn{background:#00D4AA;border:none;border-radius:8px;width:36px;height:36px;color:#000;font-size:20px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center}.badge-new{background:rgba(0,212,170,0.15);color:#00D4AA;font-size:10px;font-weight:700;padding:3px 8px;border-radius:4px;display:inline-block;margin-bottom:6px}.badge-sale{background:rgba(255,101,132,0.15);color:#FF6584;font-size:10px;font-weight:700;padding:3px 8px;border-radius:4px;display:inline-block;margin-bottom:6px}.old-price{font-size:13px;color:rgba(255,255,255,0.3);text-decoration:line-through;margin-right:8px}</style></head><body><header><div class="logo">⚡ VoltMart</div><div class="search-bar"><input placeholder="Поиск по 50 000+ товарам..."><button>🔍</button></div><div class="header-btns"><div class="icon-btn">❤ Избранное</div><div class="icon-btn">🛒 Корзина (3)</div><div class="icon-btn" style="background:#00D4AA;color:#000;border-color:#00D4AA;">Войти</div></div></header><div class="banner"><div class="banner-text"><h1>Электро-<span>товары</span><br>с доставкой за 24ч</h1><p>50 000+ наименований. Оптовые цены. AI-подбор аналогов.</p><button class="cta">🛒 В каталог</button></div><div class="banner-stats"><div class="b-stat"><div class="b-stat-val">50К+</div><div class="b-stat-label">Товаров</div></div><div class="b-stat"><div class="b-stat-val">24ч</div><div class="b-stat-label">Доставка</div></div><div class="b-stat"><div class="b-stat-val">₽</div><div class="b-stat-label">Опт цены</div></div><div class="b-stat"><div class="b-stat-val">🤖</div><div class="b-stat-label">AI подбор</div></div></div></div><div class="layout"><div class="sidebar"><h3>Категории</h3><div class="cat-item active">⚡ Кабели и провода</div><div class="cat-item">💡 Освещение</div><div class="cat-item">🔌 Розетки/Выключатели</div><div class="cat-item">🔋 Аккумуляторы</div><div class="cat-item">🛡 УЗО и автоматы</div><div class="cat-item">🔧 Инструменты</div><div class="cat-item">📡 Датчики</div><div class="cat-item">🏭 Промышленное</div><br><h3>Цена, ₽</h3><div style="padding:0 12px;"><input type="range" min="0" max="50000" value="25000" style="width:100%;accent-color:#00D4AA;"><div style="display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,0.4);margin-top:6px;"><span>0</span><span>50 000</span></div></div><br><h3>Производитель</h3><div style="display:flex;flex-direction:column;gap:8px;"><label style="font-size:13px;color:rgba(255,255,255,0.6);display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" checked style="accent-color:#00D4AA;"> IEK</label><label style="font-size:13px;color:rgba(255,255,255,0.6);display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" style="accent-color:#00D4AA;"> EKF</label><label style="font-size:13px;color:rgba(255,255,255,0.6);display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" style="accent-color:#00D4AA;"> TDM</label><label style="font-size:13px;color:rgba(255,255,255,0.6);display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" style="accent-color:#00D4AA;"> ABB</label></div></div><div class="main"><div class="main-header"><div class="main-title">Кабели и провода <span style="color:rgba(255,255,255,0.3);font-size:16px;font-weight:400;">— 1 842 товара</span></div><select class="sort"><option>По популярности</option><option>Сначала дешевле</option><option>Сначала дороже</option><option>Новинки</option></select></div><div class="grid"><div class="prod-card"><div class="prod-thumb">🔌</div><div class="prod-body"><div class="prod-brand">IEK</div><div class="badge-new">Новинка</div><div class="prod-name">Кабель ПВС 3×2.5мм² ГОСТ</div><div class="prod-meta"><div class="meta-tag">В наличии</div><div class="meta-tag">500м бухта</div></div><div class="prod-footer"><div><div class="prod-price">₽85/м</div></div><button class="add-btn">+</button></div></div></div><div class="prod-card"><div class="prod-thumb">⚡</div><div class="prod-body"><div class="prod-brand">EKF</div><div class="badge-sale">-20%</div><div class="prod-name">Провод ШВВП 2×0.75мм²</div><div class="prod-meta"><div class="meta-tag">В наличии</div><div class="meta-tag">100м</div></div><div class="prod-footer"><div><div class="old-price">₽35/м</div><div class="prod-price">₽28/м</div></div><button class="add-btn">+</button></div></div></div><div class="prod-card"><div class="prod-thumb">🔋</div><div class="prod-body"><div class="prod-brand">ABB</div><div class="prod-name">Кабель NYM 5×6мм² 0.6/1кВ</div><div class="prod-meta"><div class="meta-tag">Под заказ</div><div class="meta-tag">1000м</div></div><div class="prod-footer"><div class="prod-price">₽420/м</div><button class="add-btn">+</button></div></div></div><div class="prod-card"><div class="prod-thumb">💡</div><div class="prod-body"><div class="prod-brand">TDM</div><div class="badge-new">Топ продаж</div><div class="prod-name">Кабель ВВГнг-LS 3×1.5мм²</div><div class="prod-meta"><div class="meta-tag">В наличии</div><div class="meta-tag">1000м бухта</div></div><div class="prod-footer"><div class="prod-price">₽45/м</div><button class="add-btn">+</button></div></div></div><div class="prod-card"><div class="prod-thumb">🔧</div><div class="prod-body"><div class="prod-brand">IEK</div><div class="prod-name">Гофротруба ПВХ Ø16мм серая</div><div class="prod-meta"><div class="meta-tag">В наличии</div><div class="meta-tag">50м</div></div><div class="prod-footer"><div class="prod-price">₽12/м</div><button class="add-btn">+</button></div></div></div><div class="prod-card"><div class="prod-thumb">📡</div><div class="prod-body"><div class="prod-brand">EKF</div><div class="badge-sale">-15%</div><div class="prod-name">Кабель UTP Cat6 LSZH синий</div><div class="prod-meta"><div class="meta-tag">В наличии</div><div class="meta-tag">305м</div></div><div class="prod-footer"><div><div class="old-price">₽28/м</div><div class="prod-price">₽24/м</div></div><button class="add-btn">+</button></div></div></div></div></div></div></body></html>`;
-}
-
-/* =============================================
-   AI PLATFORM DEMO PAGE
-   ============================================= */
-function generateAIPlatform() {
-  return `<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NeuroHub</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"><style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Inter',sans-serif;background:#070711;color:#E0E0F0;display:flex;height:100vh;overflow:hidden}.sidebar{width:240px;background:#0C0C1A;border-right:1px solid rgba(255,255,255,0.05);padding:24px 0;display:flex;flex-direction:column;gap:0;flex-shrink:0}.logo{padding:0 24px 28px;display:flex;align-items:center;gap:10px}.logo-icon{width:36px;height:36px;background:linear-gradient(135deg,#6C63FF,#FF6584);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px}.logo-text{font-size:18px;font-weight:800;letter-spacing:-0.5px}.nav-section{padding:0 16px;margin-bottom:8px}.nav-label{font-size:10px;text-transform:uppercase;letter-spacing:2px;color:rgba(255,255,255,0.2);padding:8px 8px;font-weight:700}.nav-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;font-size:14px;color:rgba(255,255,255,0.5);cursor:pointer;transition:all .2s;margin-bottom:2px}.nav-item:hover,.nav-item.active{background:rgba(108,99,255,0.12);color:#fff}.nav-item.active{background:rgba(108,99,255,0.18);color:#A0A0FF}.nav-item .icon{font-size:18px;width:22px;text-align:center}.sidebar-bottom{margin-top:auto;padding:16px;border-top:1px solid rgba(255,255,255,0.05)}.plan-badge{background:rgba(108,99,255,0.12);border:1px solid rgba(108,99,255,0.25);border-radius:10px;padding:12px;text-align:center}.plan-badge h4{font-size:13px;font-weight:700;color:#A0A0FF;margin-bottom:4px}.plan-badge p{font-size:11px;color:rgba(255,255,255,0.4);margin-bottom:10px}.plan-btn{background:linear-gradient(135deg,#6C63FF,#FF6584);border:none;border-radius:8px;padding:8px 16px;color:#fff;font-size:12px;font-weight:700;cursor:pointer;width:100%}.main{flex:1;overflow-y:auto;padding:32px}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px}.topbar h1{font-size:24px;font-weight:800;letter-spacing:-1px}.topbar-right{display:flex;align-items:center;gap:16px}.create-btn{background:linear-gradient(135deg,#6C63FF,#FF6584);border:none;border-radius:10px;padding:10px 20px;color:#fff;font-weight:700;font-size:14px;cursor:pointer;display:flex;align-items:center;gap:8px}.status-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px}.stat-card{background:#0C0C1A;border:1px solid rgba(255,255,255,0.05);border-radius:14px;padding:20px}.stat-label{font-size:11px;color:rgba(255,255,255,0.3);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}.stat-val{font-size:26px;font-weight:800;letter-spacing:-1px;margin-bottom:4px}.stat-sub{font-size:12px;color:rgba(255,255,255,0.3)}.agents-section{margin-bottom:28px}.section-title{font-size:18px;font-weight:700;margin-bottom:16px;letter-spacing:-0.5px;display:flex;align-items:center;gap:10px}.agent-card{background:#0C0C1A;border:1px solid rgba(255,255,255,0.05);border-radius:14px;padding:20px;margin-bottom:12px;display:flex;align-items:center;gap:20px;transition:all .2s;cursor:pointer}.agent-card:hover{border-color:rgba(108,99,255,0.3);background:#10101E}.agent-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}.agent-info{flex:1}.agent-name{font-size:15px;font-weight:700;margin-bottom:4px}.agent-desc{font-size:13px;color:rgba(255,255,255,0.4)}.agent-status{display:flex;align-items:center;gap:8px;margin-top:6px}.status-dot{width:8px;height:8px;border-radius:50%;animation:pulse 2s infinite}.running{background:#43D9AD}.waiting{background:#FFBD2E}.stopped{background:#FF6584}.status-text{font-size:12px;font-weight:600}.agent-metrics{display:flex;gap:20px;margin-right:20px}.metric{text-align:center}.metric-val{font-size:14px;font-weight:800;color:#A0A0FF}.metric-label{font-size:10px;color:rgba(255,255,255,0.3);margin-top:2px}.agent-actions{display:flex;gap:8px}.act-btn{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:8px 14px;font-size:12px;color:rgba(255,255,255,0.6);cursor:pointer;transition:all .2s}.act-btn:hover{border-color:#6C63FF;color:#A0A0FF}.activity-feed{background:#0C0C1A;border:1px solid rgba(255,255,255,0.05);border-radius:14px;padding:20px}.feed-item{display:flex;align-items:flex-start;gap:14px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.04)}.feed-item:last-child{border-bottom:none}.feed-dot{width:8px;height:8px;border-radius:50%;margin-top:5px;flex-shrink:0}.feed-text{font-size:13px;color:rgba(255,255,255,0.7);line-height:1.5}.feed-time{font-size:11px;color:rgba(255,255,255,0.25);margin-top:4px}@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(1.4)}}</style></head><body><div class="sidebar"><div class="logo"><div class="logo-icon">🧠</div><div class="logo-text">NeuroHub</div></div><div class="nav-section"><div class="nav-label">Основное</div><div class="nav-item active"><span class="icon">🏠</span>Дашборд</div><div class="nav-item"><span class="icon">🤖</span>Мои агенты</div><div class="nav-item"><span class="icon">🔗</span>Цепочки</div><div class="nav-item"><span class="icon">📊</span>Аналитика</div></div><div class="nav-section"><div class="nav-label">Инструменты</div><div class="nav-item"><span class="icon">📁</span>Датасеты</div><div class="nav-item"><span class="icon">🔌</span>Интеграции</div><div class="nav-item"><span class="icon">🧬</span>Fine-tuning</div><div class="nav-item"><span class="icon">📝</span>Логи</div></div><div class="nav-section"><div class="nav-label">Аккаунт</div><div class="nav-item"><span class="icon">⚙️</span>Настройки</div><div class="nav-item"><span class="icon">💬</span>Поддержка</div></div><div class="sidebar-bottom"><div class="plan-badge"><h4>Pro Plan</h4><p>12 500 / 15 000 токенов</p><button class="plan-btn">Расширить лимит</button></div></div></div><div class="main"><div class="topbar"><h1>Дашборд агентов ⚡</h1><div class="topbar-right"><div style="font-size:13px;color:rgba(255,255,255,0.3);">Евгений Шед</div><button class="create-btn">+ Новый агент</button></div></div><div class="status-grid"><div class="stat-card"><div class="stat-label">Активных агентов</div><div class="stat-val" style="color:#43D9AD;">6</div><div class="stat-sub">из 10 доступных</div></div><div class="stat-card"><div class="stat-label">Запросов за 24ч</div><div class="stat-val" style="color:#A0A0FF;">24 891</div><div class="stat-sub">↑ +12% вчера</div></div><div class="stat-card"><div class="stat-label">Токенов сегодня</div><div class="stat-val" style="color:#FF6584;">1.2M</div><div class="stat-sub">82% лимита</div></div><div class="stat-card"><div class="stat-label">Успешных задач</div><div class="stat-val" style="color:#FFBD2E;">99.4%</div><div class="stat-sub">за 30 дней</div></div></div><div class="agents-section"><div class="section-title">🤖 Активные агенты</div><div class="agent-card"><div class="agent-icon" style="background:rgba(108,99,255,0.15);">🔍</div><div class="agent-info"><div class="agent-name">Research Agent</div><div class="agent-desc">Парсинг и анализ данных из открытых источников</div><div class="agent-status"><div class="status-dot running"></div><div class="status-text" style="color:#43D9AD;">Работает</div></div></div><div class="agent-metrics"><div class="metric"><div class="metric-val">4 821</div><div class="metric-label">Запросов</div></div><div class="metric"><div class="metric-val">98.1%</div><div class="metric-label">Точность</div></div></div><div class="agent-actions"><button class="act-btn">⏸ Пауза</button><button class="act-btn">📊 Логи</button></div></div><div class="agent-card"><div class="agent-icon" style="background:rgba(67,217,173,0.15);">💻</div><div class="agent-info"><div class="agent-name">Code Agent</div><div class="agent-desc">Генерация, рефакторинг и тестирование кода</div><div class="agent-status"><div class="status-dot running"></div><div class="status-text" style="color:#43D9AD;">Работает</div></div></div><div class="agent-metrics"><div class="metric"><div class="metric-val">2 104</div><div class="metric-label">Задач</div></div><div class="metric"><div class="metric-val">96.7%</div><div class="metric-label">Точность</div></div></div><div class="agent-actions"><button class="act-btn">⏸ Пауза</button><button class="act-btn">📊 Логи</button></div></div><div class="agent-card"><div class="agent-icon" style="background:rgba(255,189,46,0.15);">📊</div><div class="agent-info"><div class="agent-name">Data Agent</div><div class="agent-desc">Очистка, разметка и анализ датасетов</div><div class="agent-status"><div class="status-dot waiting"></div><div class="status-text" style="color:#FFBD2E;">Ожидание</div></div></div><div class="agent-metrics"><div class="metric"><div class="metric-val">891</div><div class="metric-label">Файлов</div></div><div class="metric"><div class="metric-val">100%</div><div class="metric-label">Точность</div></div></div><div class="agent-actions"><button class="act-btn">▶ Запустить</button><button class="act-btn">📊 Логи</button></div></div></div><div><div class="section-title">📋 Лента активности</div><div class="activity-feed"><div class="feed-item"><div class="feed-dot" style="background:#43D9AD;"></div><div><div class="feed-text">Research Agent завершил парсинг 1 240 страниц. Извлечено 8 921 запись.</div><div class="feed-time">2 минуты назад</div></div></div><div class="feed-item"><div class="feed-dot" style="background:#A0A0FF;"></div><div><div class="feed-text">Code Agent сгенерировал REST API для модуля авторизации. 847 строк кода.</div><div class="feed-time">11 минут назад</div></div></div><div class="feed-item"><div class="feed-dot" style="background:#FFBD2E;"></div><div><div class="feed-text">Data Agent поставлен в очередь: датасет "customer_reviews_v3.csv" (2.4 GB).</div><div class="feed-time">34 минуты назад</div></div></div><div class="feed-item"><div class="feed-dot" style="background:#43D9AD;"></div><div><div class="feed-text">Fine-tuning GPT-4o завершён. Точность на валидации: 94.2% (было 71%).</div><div class="feed-time">2 часа назад</div></div></div><div class="feed-item"><div class="feed-dot" style="background:#FF6584;"></div><div><div class="feed-text">Deployment Agent: сервис задеплоен на prod-сервер. Uptime 99.98%.</div><div class="feed-time">4 часа назад</div></div></div></div></div></div></body></html>`;
-}
-
-/* =============================================
-   AI DEMO TERMINAL
-   ============================================= */
-const demoAnswers = {
-  'fine-tuning': `> Инициализация AI-движка...
-> Обработка запроса...
-
-📌 Fine-tuning — это процесс дообучения уже обученной модели (например, GPT или Claude) на ваших специализированных данных.
-
-Зачем нужен:
-  ✓ Модель начинает говорить "языком" вашей компании
-  ✓ Повышает точность для специфических задач (до 95%+)
-  ✓ Снижает затраты на токены — короткие промпты
-
-Мой процесс:
-  1. Сбор и очистка ваших данных
-  2. Форматирование в jsonl-датасет
-  3. Fine-tuning через API (OpenAI / Anthropic)
-  4. Валидация и тестирование качества
-  5. Деплой файн-тюненной модели
-
-⏱ Среднее время: 3–7 дней
-💰 Снижение затрат на запросы: 40–60%
-
-> Готово. Токенов использовано: 312`,
-
-  'ai-чатбот': `> Инициализация AI-движка...
-> Анализ запроса...
-
-🤖 AI-чатбот для сайта — один из самых быстрых ROI-проектов!
-
-Что реализую:
-  ✓ Интеграция с GPT-5.4, Claude 4.6 или Gemini
-  ✓ Контекстная память диалога
-  ✓ Подключение к вашей базе знаний (RAG)
-  ✓ Стриминг ответов (печатает в реальном времени)
-  ✓ Человеческое эскалирование при необходимости
-
-Стек:
-  → Backend: Python/Node.js + LangChain
-  → Frontend: JS-виджет или React
-  → База: Pinecone/Qdrant (векторная)
-
-⚡ Прототип за 24–48 часов
-📈 Средний рост конверсии: +28%
-
-> Готово. Хотите обсудить детали? @shedevralme`,
-
-  'gpt vs claude': `> Инициализация AI-движка...
-> Сравнительный анализ...
-
-📊 GPT-5.4 vs Claude 4.6 — честное сравнение:
-
-GPT-5.4 (OpenAI):
-  ✓ Лучший в code generation
-  ✓ Огромная экосистема плагинов
-  ✓ Отличный для structured outputs
-  ✗ Иногда "галлюцинирует"
-
-Claude 4.6 (Anthropic):
-  ✓ Лучшее понимание контекста
-  ✓ Более безопасный и точный в фактах  
-  ✓ Огромное контекстное окно (200K)
-  ✓ Лучший для анализа документов
-  ✗ Чуть медленнее
-
-Мой выбор: зависит от задачи!
-  → Кодинг → GPT-5.4
-  → Анализ документов → Claude 4.6
-  → Мультимодальность → Gemini 2.0
-
-> Токенов использовано: 287`,
-
-  'стоимость': `> Инициализация AI-движка...
-> Расчёт стоимости...
-
-💰 Стоимость разработки AI-агента:
-
-Базовый агент (1–2 недели):
-  ✓ Один инструмент (поиск / база / API)
-  ✓ Простая логика принятия решений
-  → от ₽30 000 – 60 000
-
-Продвинутый агент (2–4 недели):
-  ✓ Несколько инструментов
-  ✓ Память и контекст между сессиями
-  ✓ Интеграция с CRM / ERP
-  → от ₽80 000 – 200 000
-
-Multi-agent система (1–2 месяца):
-  ✓ Несколько взаимодействующих агентов
-  ✓ Оркестратор и специализированные агенты
-  ✓ Мониторинг, логирование, масштабирование
-  → от ₽250 000 – 500 000+
-
-📬 Точный расчёт: @shedevralme
-
-> Токенов использовано: 341`,
-
-  'экономия': `> Инициализация AI-движка...
-> Анализ ROI...
-
-📈 Как AI экономит деньги бизнеса:
-
-1. Поддержка клиентов:
-   Чатбот = 1 оператор × 24/7 × ∞ диалогов
-   Экономия: ₽500К – ₽3М в год
-
-2. Обработка документов:
-   AI парсит договоры, счета, акты за секунды
-   Ускорение: в 40–100 раз быстрее
-
-3. Лидогенерация:
-   AI квалифицирует лиды автоматически
-   Рост конверсии: +25–40%
-
-4. Аналитика и отчёты:
-   AI строит отчёты и находит аномалии
-   Экономия времени аналитиков: 80%
-
-💡 Реальный кейс:
-   Компания заменила 3 операторов AI-агентом
-   Экономия: ₽2.4М/год при вложении ₽180К
-   ROI: 13x за первый год
-
-📬 Считаем ROI для вашего бизнеса: @shedevralme
-
-> Токенов использовано: 412`
-};
-
-function setPrompt(text) {
-  document.getElementById('demo-input').value = text;
-  document.getElementById('demo-input').focus();
-}
-
-async function runDemo() {
-  const input = document.getElementById('demo-input');
-  const output = document.getElementById('demo-output');
-  const btn = document.getElementById('demo-btn');
-  const query = input.value.trim().toLowerCase();
-  if (!query) return;
-
-  btn.disabled = true;
-  btn.textContent = '⏳ Обработка...';
-  output.innerHTML = '<span class="typing-cursor"></span>';
-
-  // Find best matching answer
-  let answer = `> Анализ запроса: "${input.value}"...
-> Обращение к AI-движку...
-
-🤖 Отличный вопрос! Это демо показывает, как работают AI-интеграции, которые я создаю.
-
-В реальных проектах я подключаю GPT-5.4, Claude 4.6 или Gemini к вашему сайту или приложению. Пользователи получают умные ответы на основе вашей базы знаний, документов или специфики бизнеса.
-
-Хотите узнать подробнее? Напишите мне:
-📬 Telegram: @shedevralme
-
-> Демо завершено. Токенов: ${Math.floor(Math.random() * 200 + 150)}`;
-
-  for (const [key, val] of Object.entries(demoAnswers)) {
-    if (query.includes(key.replace('-', '').split(' ')[0]) || key.split(' ').some(k => query.includes(k))) {
-      answer = val;
-      break;
-    }
-  }
-
-  // Type animation
-  let i = 0;
-  output.innerHTML = '';
-  const speed = 12;
-
-  function typeChar() {
-    if (i < answer.length) {
-      output.innerHTML = answer.slice(0, i + 1).replace(/\n/g, '<br>').replace(/  /g, '&nbsp;&nbsp;') + '<span class="typing-cursor"></span>';
-      i++;
-      setTimeout(typeChar, speed);
-      output.scrollTop = output.scrollHeight;
-    } else {
-      output.innerHTML = answer.replace(/\n/g, '<br>').replace(/  /g, '&nbsp;&nbsp;');
-      btn.disabled = false;
-      btn.textContent = '▶ Запустить';
-    }
-  }
-
-  await new Promise(r => setTimeout(r, 600));
-  typeChar();
-}
-
-/* =============================================
-   SMOOTH NAV SCROLL
-   ============================================= */
-document.querySelectorAll('[href^="#"]').forEach(a => {
-  a.addEventListener('click', e => {
-    const id = a.getAttribute('href').slice(1);
-    const el = document.getElementById(id);
-    if (el) {
-      e.preventDefault();
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  });
-});
-
-/* =============================================
-   INITIAL LOAD
-   ============================================= */
-window.addEventListener('load', () => {
-  setTimeout(() => window.dispatchEvent(new Event('scroll')), 100);
-  showToast('Добро пожаловать в портфолио! 👋', 'success', '🎉');
-});
-
-/* =============================================
-   KEYBOARD SHORTCUTS
-   ============================================= */
-document.addEventListener('keydown', e => {
-  if (e.key === 'k' && (e.metaKey || e.ctrlKey)) {
-    e.preventDefault();
-    openModal();
-  }
-  if (e.key === 't' && (e.metaKey || e.ctrlKey)) {
-    e.preventDefault();
-    themeBtn.click();
-  }
-});
+const mobileToggle=document.querySelector('.mobile-toggle'),navLinks=document.querySelector('.nav-links');
+mobileToggle.addEventListener('click',()=>{navLinks.classList.toggle('active')});
+document.querySelectorAll('.nav-link').forEach(link=>{link.addEventListener('click',()=>{navLinks.classList.remove('active')})});
+window.addEventListener('scroll',()=>{const nav=document.querySelector('nav');if(window.scrollY>50){nav.classList.add('scrolled')}else{nav.classList.remove('scrolled')}});
+document.querySelectorAll('a[href^="#"]').forEach(anchor=>{anchor.addEventListener('click',function(e){e.preventDefault();const target=document.querySelector(this.getAttribute('href'));if(target){target.scrollIntoView({behavior:'smooth',block:'start'})}})});
+const today=new Date().toISOString().split('T')[0];document.getElementById('checkIn').min=today;document.getElementById('checkOut').min=today;
+document.getElementById('checkIn').addEventListener('change',function(){document.getElementById('checkOut').min=this.value});
+document.getElementById('bookingForm').addEventListener('submit',function(e){e.preventDefault();const checkIn=document.getElementById('checkIn').value,checkOut=document.getElementById('checkOut').value,cabinType=document.getElementById('cabinType').value;if(!checkIn||!checkOut){alert('Пожалуйста, выберите даты заезда и выезда');return}const result=document.getElementById('availabilityResult');result.classList.add('show');result.scrollIntoView({behavior:'smooth',block:'nearest'});const options=document.querySelectorAll('.cabin-option');options.forEach(option=>{option.style.display='block';if(cabinType&&option.dataset.cabin!==cabinType){option.style.display='none'}})});
+document.querySelectorAll('.cabin-option').forEach(option=>{option.addEventListener('click',function(){document.querySelectorAll('.cabin-option').forEach(o=>o.classList.remove('selected'));this.classList.add('selected')})});
+function openBookingModal(cabinName=''){const modal=document.getElementById('bookingModal');modal.classList.add('show');document.body.style.overflow='hidden'}
+function closeBookingModal(){const modal=document.getElementById('bookingModal');modal.classList.remove('show');document.body.style.overflow=''}
+document.getElementById('bookingModal').addEventListener('click',function(e){if(e.target===this){closeBookingModal()}});
+document.getElementById('modalForm').addEventListener('submit',function(e){e.preventDefault();alert('Спасибо! Ваша заявка отправлена. Мы свяжемся с вами в ближайшее время.');closeBookingModal();this.reset()});
+const observerOptions={threshold:0.1,rootMargin:'0px 0px -50px 0px'},observer=new IntersectionObserver((entries)=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.style.opacity='1';entry.target.style.transform='translateY(0)'}})},observerOptions);
+document.querySelectorAll('.cabin-card,.service-card,.gallery-item').forEach(el=>{el.style.opacity='0';el.style.transform='translateY(30px)';el.style.transition='opacity 0.6s ease, transform 0.6s ease';observer.observe(el)});
 </script>
 </body>
 </html>
-`;
